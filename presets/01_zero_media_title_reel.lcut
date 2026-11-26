@@ -1,0 +1,43 @@
+// 01 · 零外部素材动态片头与字幕示范（打开即可直接预览播放与导出）
+PROJECT 1920x1080 30fps BPM=120 bg="#140E09"
+
+STYLE cap {
+  font="Noto Serif SC"
+  size=44
+  color="#F4EEE1"
+  stroke=0
+  bg="rgba(20,14,9,0.65)"
+  pos=bottom
+  anim=fade
+}
+
+// 打包可复用章节标题卡片函数（支持默认参数）
+FUNC chapter_card(roman, title, dur=2.2s)
+  HOLD dur bg="#1D150E" {
+    COLOR vignette=0.28
+    TEXT roman pos=center-38 size=26 font="Cinzel" color="#C5A267" opacity=0->1->0
+    TEXT title pos=center+14 size=52 font="Noto Serif SC" color="#EFE3CE" opacity=0->1->0 anim=fade_up
+  }
+END
+
+MARK "序幕"
+chapter_card("ACT I", "羊皮工坊 · 时间游标")
+
+MARK "演示"
+HOLD 3.2s bg="#241911" {
+  COLOR vignette=0.22
+  LETTERBOX 2.35:1
+  TEXT "LogoCut · II" pos=center-45 size=38 font="Cinzel" color="#DFBE82" opacity=0->1
+  SUB "主线推进时间，花括号内字幕自动粘附不漂移"
+  SUB "可直接在左侧画面拖动文字位置，松手即回写代码"
+}
+
+MARK "节拍"
+REPEAT 4 AS i
+  HOLD 1b bg="#1A120C" {
+    TEXT ("BEAT · 0" + (i + 1)) pos=center size=54 font="Cinzel" color="#E5D5B8" opacity=0->1->0
+  }
+END
+
+MARK "收尾"
+chapter_card("FINALE", "可随时导出 MP4 与 Premiere XML", dur=2.0s)

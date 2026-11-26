@@ -1,0 +1,24 @@
+name: 功能建议
+description: 新剪辑指令、调色特效、模板库或 Premiere 互导建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出剪辑体验与语法建议。模板脚本交流可先到 [Discussions](https://github.com/systemsssx/logocut/discussions)。
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 剪辑场景
+      description: 你在剪哪类视频，哪里觉得别扭或顺手度不够？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的做法或语法
+    validations:
+      required: true

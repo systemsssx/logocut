@@ -1,0 +1,237 @@
+/* ==========================================================================
+   LogoCut · II 器物剪辑台设计令牌 (tokens.css)
+   100% 沿袭 LogoCAD 器物审美底座：
+   - 零纯白 (#FFFFFF) 零死黑 (#000000)，同色调五层秩序
+   - 黄金衬线三剑客 (Cormorant Garamond 112% + Cinzel + Noto Serif SC)
+   - 零 Consolas / 微软雅黑 / 彩色 Emoji / 实时毛玻璃 backdrop-filter
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/static/typefaces/CormorantGaramond-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/static/typefaces/CormorantGaramond-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/static/typefaces/CormorantGaramond-Italic-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/static/typefaces/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Italic';
+  src: url('/static/typefaces/CormorantGaramond-Italic-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Italic';
+  src: url('/static/typefaces/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/static/typefaces/Cinzel-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/static/typefaces/Cinzel-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('/static/typefaces/NotoSerifSC-VF.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="parchment"] {
+  --font-editorial: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-italic-mix: 'Cormorant Garamond Italic', 'Noto Serif SC', Georgia, serif;
+  --font-display: 'Cinzel', 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+
+  --r-btn: 6px;
+  --r-sheet: 5px;
+  --r-modal: 10px;
+  --r-pill: 999px;
+
+  /* 第1层：外框胡桃皮革与视频暗场舞台 */
+  --leather-bg: #1D150E;
+  --leather-deep: #140E09;
+  --leather-text: #D7C39E;
+  --leather-muted: #968163;
+  --leather-line: rgba(176, 143, 90, 0.28);
+  --stage-bg: #140E09;
+  --stage-frame: #0E0A06;
+
+  /* 第2层：羊皮主画布 & 浮层 & 凹槽 */
+  --page-bg: #D5C3A3;
+  --page-edge: #C5B08C;
+  --sheet-bg: #DBCAB0;
+  --well-bg: #C6B18D;
+  --focus-bg: #DFD1BA;
+
+  /* 第3层：铁胆墨四阶 */
+  --ink-primary: #241911;
+  --ink-secondary: #463322;
+  --ink-muted: #6B533B;
+  --ink-faint: #866C50;
+
+  /* 第4层：胡桃印签主按钮 & 古铜暗金强调 */
+  --seal-top: #402C1C;
+  --seal-bot: #24170D;
+  --seal-hover: #4C3522;
+  --seal-text: #E5D5B8;
+  --brass: #8E6E3E;
+  --brass-deep: #6E522A;
+  --brass-bright: #C5A267;
+
+  /* 第5层：印版细线 & 同色系轨道/状态色 */
+  --rule-outer: #9A805A;
+  --rule-groove: rgba(236, 224, 200, 0.45);
+  --status-ok: #3B4B2B;
+  --status-warn: #6B4B1E;
+  --status-err: #6A3222;
+  --selection-bg: rgba(142, 110, 62, 0.28);
+  --line-highlight: rgba(142, 110, 62, 0.14);
+
+  --track-v1: #4B3521;
+  --track-v2: #3B4B2B;
+  --track-audio: #6B4B1E;
+  --track-sub: #6E522A;
+  --track-adj: #5E3320;
+}
+
+[data-theme="vellum-light"] {
+  --leather-bg: #26201A;
+  --leather-deep: #1C1712;
+  --leather-text: #E5DAC6;
+  --leather-muted: #A99B86;
+  --leather-line: rgba(176, 152, 118, 0.28);
+  --stage-bg: #18130E;
+  --stage-frame: #110D0A;
+
+  --page-bg: #EAE0CC;
+  --page-edge: #DDD0B8;
+  --sheet-bg: #EFE6D4;
+  --well-bg: #DFD3BC;
+  --focus-bg: #F3ECDD;
+
+  --ink-primary: #231C16;
+  --ink-secondary: #45382C;
+  --ink-muted: #6D5C4B;
+  --ink-faint: #8D7C6A;
+
+  --seal-top: #3E3024;
+  --seal-bot: #241B13;
+  --seal-hover: #4E3D2E;
+  --seal-text: #EDE3D0;
+  --brass: #8A6B3D;
+  --brass-deep: #6B512B;
+  --brass-bright: #B8955E;
+
+  --rule-outer: #A99577;
+  --rule-groove: rgba(248, 242, 230, 0.55);
+  --status-ok: #3B4B2B;
+  --status-warn: #6B4B1E;
+  --status-err: #6A3222;
+  --selection-bg: rgba(138, 107, 61, 0.22);
+  --line-highlight: rgba(138, 107, 61, 0.12);
+
+  --track-v1: #54402C;
+  --track-v2: #445534;
+  --track-audio: #7A5726;
+  --track-sub: #7E5F32;
+  --track-adj: #6C3D28;
+}
+
+[data-theme="walnut-night"] {
+  --leather-bg: #140E09;
+  --leather-deep: #0E0A06;
+  --leather-text: #E1CFAF;
+  --leather-muted: #998569;
+  --leather-line: rgba(197, 162, 103, 0.26);
+  --stage-bg: #110C08;
+  --stage-frame: #0A0704;
+
+  --page-bg: #1C150F;
+  --page-edge: #150F0A;
+  --sheet-bg: #241B13;
+  --well-bg: #16100B;
+  --focus-bg: #2B2017;
+
+  --ink-primary: #EFE3CE;
+  --ink-secondary: #CDBB9D;
+  --ink-muted: #9D896B;
+  --ink-faint: #78664E;
+
+  --seal-top: #4B3521;
+  --seal-bot: #2D1E11;
+  --seal-hover: #5C4129;
+  --seal-text: #EFE3CE;
+  --brass: #C5A267;
+  --brass-deep: #967742;
+  --brass-bright: #DFBE82;
+
+  --rule-outer: #4F3D2A;
+  --rule-groove: rgba(225, 207, 175, 0.08);
+  --status-ok: #78935B;
+  --status-warn: #C59B4E;
+  --status-err: #B8664B;
+  --selection-bg: rgba(197, 162, 103, 0.30);
+  --line-highlight: rgba(197, 162, 103, 0.14);
+
+  --track-v1: #5A4028;
+  --track-v2: #4A5B37;
+  --track-audio: #7E5A27;
+  --track-sub: #8A6B3A;
+  --track-adj: #703F2B;
+}

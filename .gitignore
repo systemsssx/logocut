@@ -1,0 +1,20 @@
+# Build & Packaging Outputs
+dist/
+build/
+**/__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+
+# Large offline CJK font (shipped inside Release portable zip)
+frontend/static/typefaces/NotoSerifSC-VF.ttf
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local workspace tracking notes
+01_项目过程记录.md
+02_项目全局总结.md
+03_文件分类与清理清单.md

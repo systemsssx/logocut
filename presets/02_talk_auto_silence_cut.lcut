@@ -1,0 +1,30 @@
+// 02 · 口播自动去气口 + 空镜覆盖 + BGM 闪避示范（请先绑定本地素材夹）
+PROJECT 1920x1080 30fps BPM=120
+
+STYLE cap {
+  font="Noto Serif SC"
+  size=46
+  color="#F4EEE1"
+  stroke=2
+  pos=bottom
+}
+
+// 整夹直接导入后，无需写路径后缀，直接用文件名（如 "口播原片"）
+// FOLDER "D:/你的素材文件夹"
+// FOLDER broll = "D:/你的空镜文件夹"
+
+MARK "开场"
+CLIP "口播原片" ALL {
+  OMIT SILENCE > 0.45s pad=0.08s
+  EQ voice
+  NORMALIZE -14
+  BROLL broll."城市夜景" 0:00 + 4s scale=1.0->1.08 AT +2s
+  SFX "转场风声" AT +2s -0.2s vol=-4dB
+  SUB "做一款像写散文一样自然的视频剪辑器"
+  SUB "删掉中间气口，后面空镜字幕绝不错位"
+}
+MARK "结尾"
+
+FROM "开场" TO "结尾" {
+  BGM "主旋律" 0:00.. vol=-10dB DUCK fadein=0.8s fadeout=2.0s
+}

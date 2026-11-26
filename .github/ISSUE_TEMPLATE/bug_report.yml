@@ -1,0 +1,48 @@
+name: Bug 报告
+description: 剧本编译、监视器预览、胶片代理、FFmpeg 导出或 Premiere XML 问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请附上最小 `.lcut` 剧本片段和 FFmpeg 版本，方便复现。
+        剪辑剧本与模板交流欢迎前往 [Discussions](https://github.com/systemsssx/logocut/discussions)。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本与 FFmpeg 环境
+      placeholder: v2.1.0 · FFmpeg 9.0.2 · Windows 11 x64
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题模块
+      options:
+        - 剧本语法 / 主线与块内粘附
+        - 静音检测 / OMIT / DISCARD / KEEP
+        - 监视器实时预览 / 画布拖字回写
+        - 胶片缩略图 / 波形时间轴 / 后台 NVENC 代理
+        - FFmpeg 渲染导出（MP4 / MOV / WAV）
+        - Premiere Pro XML / SRT / ASS 导出
+        - AI HTTP / CLI 接口
+    validations:
+      required: true
+
+  - type: textarea
+    id: script
+    attributes:
+      label: 最小复现剧本 (.lcut)
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期效果与实际报错
+    validations:
+      required: true

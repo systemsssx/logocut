@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 剪辑剧本与模板交流
+    url: https://github.com/systemsssx/logocut/discussions
+    about: 分享 .lcut 剧本、调色配方与 AI 剪辑实践
+  - name: 项目介绍页（HTML Blog）
+    url: https://systemsssx.github.io/logocut/
+    about: 查看完整设计说明、界面实景与下载校验信息

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogoCut · 时间游标视频剪辑台</title>
+  <link rel="stylesheet" href="/styles/tokens.css?v=2.1" />
+  <link rel="stylesheet" href="/styles/workbench.css?v=2.1" />
+</head>
+<body>
+  <div class="app-frame">
+    <!-- 40px 锁死防折行顶栏 -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="8" y1="4" x2="8" y2="20"/>
+            <line x1="16" y1="4" x2="16" y2="20"/>
+            <polygon points="10.5 9.5 14.5 12 10.5 14.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-title">LOGOCUT · II</span>
+        <span class="brand-sub">FFmpeg 9 · NVENC 实时剪辑内核</span>
+      </div>
+
+      <div class="topbar-mid">
+        <button id="btnProjNew" class="btn" type="button" title="新建空白剪辑工程 (Ctrl+N)">新建</button>
+        <div class="btn-split">
+          <button id="btnProjOpen" class="btn" type="button" title="打开本地 .lcut 工程文件 (Ctrl+O)">打开</button>
+          <button id="btnProjRecent" class="btn btn-caret" type="button" title="最近打开的工程或示范工程">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+        <button id="btnProjSave" class="btn" type="button" title="保存当前 .lcut 工程 (Ctrl+S)">保存</button>
+        <button id="btnProjSaveAs" class="btn" type="button" title="另存为 .lcut 工程 (Ctrl+Shift+S)">另存</button>
+
+        <span class="topbar-sep" aria-hidden="true"></span>
+
+        <button id="btnPickFolder" class="btn" type="button" title="直接选择整个本地素材文件夹导入并自动体检">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+          导入素材夹
+        </button>
+        <button id="btnToggleDrawer" class="btn" type="button" title="展开/收起左侧素材库面板">素材库</button>
+        <button id="btnImportTemplate" class="btn" type="button" title="打开剪辑模板与特效包卡片库（追加模式）">导入模板</button>
+        <button id="btnRun" class="btn btn-seal" type="button" title="立即编译时间线并刷新预览 (Ctrl+Enter)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          运行编译
+        </button>
+        <span id="statusPill" class="status-pill is-ok">
+          <span class="status-dot"></span>
+          <span id="statusText">就绪 · 空白工程</span>
+        </span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnExportMenuToggle" class="btn" type="button" title="导出 MP4 成片 / Premiere XML / SRT / ASS 字幕">
+          导出
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <button id="btnAiModal" class="btn" type="button" title="查看 AI 智能体直调协议与复制剪辑规范">AI 接口</button>
+        <div id="themeSeg" class="theme-seg" title="切换护眼制图台皮肤">
+          <button type="button" data-theme="parchment" class="is-active">羊皮</button>
+          <button type="button" data-theme="vellum-light">素笺</button>
+          <button type="button" data-theme="walnut-night">夜制</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主工作区：左半区(素材抽屉+监视器+时间线) | 右半区(代码台) -->
+    <main class="folio-workspace">
+      <section id="stageColumn" class="stage-column">
+        <div class="monitor-row">
+          <!-- 可折叠文件夹素材抽屉 -->
+          <aside id="mediaDrawer" class="media-drawer" hidden>
+            <div class="media-drawer-head">
+              <span class="media-drawer-title">MEDIA POOL · 素材库</span>
+              <button id="btnCloseMediaDrawer" class="ed-mini-btn" type="button">收起</button>
+            </div>
+            <div id="mediaCats" class="media-cats">
+              <button type="button" data-kind="all" class="is-active">全部</button>
+              <button type="button" data-kind="video">视频</button>
+              <button type="button" data-kind="audio">音频</button>
+              <button type="button" data-kind="image">图片</button>
+              <button type="button" data-kind="sub">字幕</button>
+              <button type="button" data-kind="lut">LUT</button>
+            </div>
+            <div id="mediaList" class="media-list">
+              <div class="media-empty">点击顶栏「导入素材夹」直接选整夹视频/音频/图片/字幕，或把素材文件夹路径写进 FOLDER "..."</div>
+            </div>
+            <div class="media-drawer-foot">
+              <button id="btnInsertFoldersCode" class="ed-mini-btn" style="flex:1;justify-content:center;" type="button" title="将已导入的文件夹写成 FOLDER 绑定语句插入代码顶部">插入整夹绑定代码</button>
+            </div>
+          </aside>
+
+          <!-- 监视器暗场舞台 -->
+          <div id="monitorStage" class="monitor-stage">
+            <div class="monitor-toolbar">
+              <div class="vp-group">
+                <button id="btnSafeZones" class="vp-btn" type="button" title="显示画面构图安全框与三分辅助线">安全框</button>
+                <button id="btnRateToggle" class="vp-btn" type="button" title="切换预览播放倍速">1.0x</button>
+                <button id="btnLoopToggle" class="vp-btn" type="button" title="循环播放当前时间线">循环</button>
+                <button id="btnMutePreview" class="vp-btn" type="button" title="预览静音开关">声音开</button>
+              </div>
+              <div class="vp-group">
+                <div class="vu-wrap" title="实时立体声输出电平">
+                  <span style="font-size:12px;">电平</span>
+                  <div class="vu-bar"><div id="vuFill" class="vu-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="monitor-canvas-host">
+              <canvas id="monitorCanvas" class="monitor-canvas" width="960" height="540"></canvas>
+            </div>
+
+            <!-- 异步导出进度浮条 -->
+            <div id="renderBar" class="render-bar" hidden>
+              <span id="renderMsg" class="hud-val">正在导出...</span>
+              <div class="render-track"><div id="renderFill" class="render-fill"></div></div>
+              <button id="btnCancelRender" class="ed-mini-btn" type="button">取消</button>
+            </div>
+
+            <div class="monitor-hud-bottom">
+              <div id="hudTimelineSpecs" class="hud-card"></div>
+              <div id="hudSelectedDrag" class="hud-card"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="timelineVsplit" class="timeline-vsplit" title="上下拖拽调整时间线高度"></div>
+
+        <!-- 底部微型交互时间线与波形条 -->
+        <section id="timelinePane" class="timeline-pane">
+          <div class="transport-bar">
+            <div class="transport-group">
+              <button id="btnPlayPause" class="ed-mini-btn" type="button" title="播放 / 暂停 (Space)">播放</button>
+              <button id="btnPrevFrame" class="ed-mini-btn" type="button" title="后退一帧">上一帧</button>
+              <button id="btnNextFrame" class="ed-mini-btn" type="button" title="前进一帧">下一帧</button>
+              <span id="tcReadout" class="tc-readout" title="点击一键复制当前时间点或入出点区间">00:00.00 / 00:00.00</span>
+              <button id="btnCopyTime" class="ed-mini-btn" type="button" title="一键复制当前时间点，已设入出点时复制区间 (快捷键 T / Ctrl+Shift+C)">复制时间 [T]</button>
+              <button id="btnInsertTime" class="ed-mini-btn" type="button" title="将当前时间点或入出点区间直接插入代码光标处">插到代码</button>
+            </div>
+            <div class="transport-group">
+              <button id="btnSetIn" class="ed-mini-btn" type="button" title="设定入点 (I)">入点 [I]</button>
+              <button id="btnSetOut" class="ed-mini-btn" type="button" title="设定出点 (O)">出点 [O]</button>
+              <button id="btnCutAtPlayhead" class="ed-mini-btn" type="button" title="按入出点或当前指针向代码写入 OMIT 切除 (C)">切除 [C]</button>
+              <button id="btnAddMark" class="ed-mini-btn" type="button" title="在当前指针时间插入带时间的 MARK 锚点 (M)">标记 [M]</button>
+            </div>
+            <div class="transport-group">
+              <span style="font-size:12px;color:var(--ink-muted);">缩放</span>
+              <input id="tlZoomSlider" class="opacity-slider" type="range" min="1" max="240" value="45" />
+            </div>
+          </div>
+          <div class="timeline-canvas-wrap">
+            <canvas id="timelineCanvas" class="timeline-canvas"></canvas>
+          </div>
+        </section>
+      </section>
+
+      <!-- 中缝分隔脊柱 -->
+      <div id="folioSplitter" class="folio-splitter" title="左右拖拽调整监视器与代码区比例"></div>
+
+      <!-- 右侧：剪辑剧本代码台 -->
+      <aside class="editor-pane">
+        <div class="editor-header">
+          <div class="editor-title-wrap">
+            <span class="editor-header-title">TIMELINE SCRIPT</span>
+            <span id="projectFileBadge" class="project-file-badge" title="未保存的空白工程">未命名工程.lcut</span>
+          </div>
+          <div class="editor-actions">
+            <button id="btnUndo" class="ed-mini-btn" type="button" title="撤回 (Ctrl+Z)" disabled>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+              </svg>
+              撤回
+            </button>
+            <button id="btnRedo" class="ed-mini-btn" type="button" title="重做 (Ctrl+Y)" disabled>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+              </svg>
+              重做
+            </button>
+            <button id="btnClearCode" class="ed-mini-btn" type="button" title="清空当前代码（支持撤回）">清空</button>
+            <span id="editorLineInfo" class="editor-line-info">第 1 行</span>
+          </div>
+        </div>
+
+        <div class="code-stage">
+          <div id="editorGutter" class="gutter"></div>
+          <div id="editorScrollWrap" class="editor-scroll-wrap">
+            <div id="activeLineBand" class="active-line-band"></div>
+            <textarea
+              id="codeEditor"
+              class="code-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="// 空白剪辑台：打字触发指令与素材名联想，或点顶栏「导入素材夹」/「导入模板」&#10;// 铁律：主线 CLIP / HOLD / GAP 推动时间前进；花括号 { ... } 内字幕空镜自动粘附不漂移"
+            ></textarea>
+            <div id="imePopup" class="ime-popup" hidden></div>
+          </div>
+        </div>
+
+        <div id="errorBanner" class="error-banner"></div>
+
+        <!-- 底部全量分模块指令速查抽屉 -->
+        <div class="drawer-wrap">
+          <button id="drawerToggle" class="drawer-toggle" type="button">
+            <span><span class="drawer-arrow">▸</span> 全量剪辑指令速查（点击自动插入光标处）</span>
+            <span id="cheatCountBadge" class="editor-line-info">剪辑 · 标记 · 字幕 · 特效</span>
+          </button>
+          <div id="drawerBody" class="drawer-body" hidden>
+            <div class="cheat-toolbar">
+              <div id="cheatTabs" class="cheat-tabs">
+                <button type="button" data-mod="all" class="is-active">全部</button>
+                <button type="button" data-mod="edit">剪辑切除</button>
+                <button type="button" data-mod="mark">标记轨道</button>
+                <button type="button" data-mod="audio">字幕音量</button>
+                <button type="button" data-mod="fx">调色特效</button>
+                <button type="button" data-mod="logic">打包逻辑</button>
+              </div>
+              <input id="cheatSearch" class="cheat-search" type="text" placeholder="检索指令..." />
+            </div>
+            <div id="cheatsheetGrid" class="cheatsheet-grid"></div>
+          </div>
+        </div>
+
+        <div class="hint-bar">
+          <span>Space 播放 · T 复制时间 · I/O/C 切除 · M 定点标记 · 鼠标划过胶片预览帧</span>
+          <span>Ctrl+S 保存 · Ctrl+Z 撤回</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 顶栏悬浮菜单 -->
+  <div id="recentMenu" class="floating-menu" hidden></div>
+  <div id="exportMenu" class="floating-menu" hidden>
+    <button id="btnExportMp4" class="menu-item" type="button">
+      <span class="menu-item-title">导出成片 MP4</span>
+      <span class="menu-item-sub">RTX 显卡 NVENC 极速编码</span>
+    </button>
+    <button id="btnExportMov" class="menu-item" type="button">
+      <span class="menu-item-title">导出专业 MOV</span>
+      <span class="menu-item-sub">高码率剪辑与多端交付格式</span>
+    </button>
+    <button id="btnExportXml" class="menu-item" type="button">
+      <span class="menu-item-title">导出 Premiere Pro XML</span>
+      <span class="menu-item-sub">FCP7 序列轨道/标记/音量无损进 PR</span>
+    </button>
+    <button id="btnExportSrt" class="menu-item" type="button">
+      <span class="menu-item-title">导出 SRT 字幕</span>
+      <span class="menu-item-sub">通用外挂纯文本时间轴字幕</span>
+    </button>
+    <button id="btnExportAss" class="menu-item" type="button">
+      <span class="menu-item-title">导出 ASS 特效字幕</span>
+      <span class="menu-item-sub">含字体/位置/淡入淡出动画标签</span>
+    </button>
+    <button id="btnExportWav" class="menu-item" type="button">
+      <span class="menu-item-title">导出混音 WAV</span>
+      <span class="menu-item-sub">含闪避/EQ/音量曲线纯母带音频</span>
+    </button>
+  </div>
+
+  <input id="fileInputLcut" type="file" accept=".lcut,.txt" hidden />
+
+  <div id="dragOverlay" class="drag-overlay" hidden>
+    <div class="drag-card">
+      <span class="drag-title">RELEASE TO OPEN · 载入工程</span>
+      <span class="drag-sub">松手立即载入该 .lcut 剪辑工程与绑定素材</span>
+    </div>
+  </div>
+
+  <div id="unsavedModal" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-xs">
+      <div class="modal-header">
+        <div>
+          <span class="modal-title">UNSAVED DRAFT · 工程尚未存盘</span>
+          <span id="unsavedModalMsg" class="modal-sub">当前工程尚有未保存的修改，是否先保存后再继续？</span>
+        </div>
+      </div>
+      <div class="unsaved-actions">
+        <button id="btnUnsavedSave" class="btn btn-seal" type="button">保存并继续</button>
+        <button id="btnUnsavedDiscard" class="btn" type="button">不保存</button>
+        <button id="btnUnsavedCancel" class="btn" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 剪辑模板与特效库弹窗（追加模式） -->
+  <div id="templatesModal" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="modal-title">EDITING CODEX · 常用剪辑模板与特效库</span>
+          <span class="modal-sub">点击卡片将带中文注释的实用模板代码追加至编辑器末尾（也可直接载入右上角示范工程）</span>
+        </div>
+        <button id="btnCloseTemplatesModal" class="ed-mini-btn" type="button">关闭 [Esc]</button>
+      </div>
+      <div id="templatesCatTabs" class="parts-tabs"></div>
+      <div id="templatesGrid" class="parts-grid"></div>
+    </div>
+  </div>
+
+  <!-- AI 专属接口弹窗 -->
+  <div id="aiModal" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-title">AI DIRECT BRIDGE · 智能体剪辑协议</span>
+          <span class="modal-sub">外部大模型或 Agent 可先调用 probe 读懂素材，再编译并实时推送至当前窗口预览</span>
+        </div>
+        <button id="btnCloseAiModal" class="ed-mini-btn" type="button">关闭 [Esc]</button>
+      </div>
+      <div class="ai-modal-body">
+        <div class="ai-endpoint-box">
+          <div><span class="ai-tag">GET</span> <code>/api/ai/spec</code> — 读取完整 AI 剪辑指令说明书</div>
+          <div><span class="ai-tag">POST</span> <code>/api/ai/probe</code> — 扫描本地素材夹并输出时长、分辨率与静音段</div>
+          <div><span class="ai-tag">POST</span> <code>/api/ai/compile</code> — 静默预编译时间线并检查报错行号</div>
+          <div><span class="ai-tag">POST</span> <code>/api/ai/push</code> — 实时推送脚本至当前桌面窗口刷新预览</div>
+          <div><span class="ai-tag">POST</span> <code>/api/ai/render</code> / <code>/api/ai/export-xml</code> — 一键出片或转交 Premiere</div>
+          <div><span class="ai-tag">CLI</span> <code>python C:/work/logocut/logocut_cli.py spec|probe|validate|push|render|export-xml</code></div>
+        </div>
+        <div class="ai-modal-actions">
+          <button id="btnCopyAiGuide" class="btn btn-seal" type="button">一键复制完整 AI 剪辑提示词</button>
+          <span id="aiCopyFeedback" class="editor-line-info"></span>
+        </div>
+        <pre id="aiSpecPreview" class="ai-spec-preview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 悬停胶片缩略帧预览浮卡 -->
+  <div id="tlHoverPreview" class="tl-hover-preview" hidden>
+    <canvas id="tlHoverCanvas" width="168" height="94"></canvas>
+    <div id="tlHoverTime" class="tl-hover-time">0:00.00</div>
+  </div>
+
+  <script type="module" src="/js/app.js?v=2.1"></script>
+</body>
+</html>
