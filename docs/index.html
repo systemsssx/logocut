@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="linen">
+<html lang="zh-CN" data-skin="espresso">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LogoCut · II — 以时间游标与块内粘附组织的视频剪辑台</title>
-  <meta name="description" content="主线镜头推着时间走、花括号内的字幕空镜和静音切除粘在镜头上的本地视频剪辑台，支持实时监视器拖字回写、胶片看帧与 FFmpeg / Premiere XML 双出口。" />
+  <meta name="description" content="Logo Suite 二号器物：主线镜头推着时间走、花括号内的字幕空镜和静音切除粘在镜头上的本地视频剪辑台，支持实时监视器拖字回写、胶片看帧与 FFmpeg / Premiere XML 双出口。" />
   <meta property="og:title" content="LogoCut · II — 以时间游标与块内粘附组织的视频剪辑台" />
   <meta property="og:description" content="前面删掉停顿，后面字幕空镜同步跟随不漂移；画布拖字与胶片落标直接写回剧本。" />
   <meta property="og:image" content="https://systemsssx.github.io/logocut/social-preview.png" />
@@ -19,74 +19,65 @@
     @font-face {
       font-family: 'Cinzel';
       src: url('./fonts/Cinzel-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-display: swap;
+      font-weight: 400 700; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
       font-family: 'Cinzel';
       src: url('./fonts/Cinzel-VF-latin-ext.woff2') format('woff2');
-      font-weight: 400 700;
-      font-display: swap;
+      font-weight: 400 700; font-display: swap;
       unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
     @font-face {
       font-family: 'Cormorant Garamond';
       src: url('./fonts/CormorantGaramond-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
       font-family: 'Cormorant Garamond';
       src: url('./fonts/CormorantGaramond-VF-latin-ext.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
     @font-face {
       font-family: 'Cormorant Garamond Italic';
       src: url('./fonts/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
-    /* 三档色盘：原色亚麻 (U10 默认) · 羊皮 (软件同款) · 深夜浓咖 (U12) */
+    /* ==========================================================================
+       全暗场默认：深夜浓咖 · 烛光象牙 (U12) | 徕卡暗房 (U11) | 日间亚麻 (U10)
+       ========================================================================== */
     :root,
-    :root[data-skin="linen"] {
-      --desk-bg: #1C1916;
-      --folio-bg: #F7F4EE;
-      --folio-edge: #E8E1D5;
-      --folio-tex: none;
-      --folio-tex-opacity: 0;
-      --surface: #FCFBF7;
-      --surface-recess: #EDE7DC;
-      --surface-hover: #F2ECE2;
-      --ink: #1C1916;
-      --ink-body: #3B352F;
-      --ink-muted: #6E655B;
-      --ink-soft: #968C81;
-      --accent: #8C4E27;
-      --accent-aux: #998F82;
-      --accent-soft: #857B6E;
-      --btn-bg: #8C4E27;
-      --btn-ink: #FCFBF7;
-      --line: #CFC7BA;
-      --line-soft: #E5DED2;
-      --sel-bg: rgba(140, 78, 39, 0.16);
-      --svg-bg: #F1ECE3;
-      --svg-card: #FCFBF7;
-      --svg-fill-dark: #1C1916;
-      --svg-ink-on-dark: #F7F4EE;
-      --svg-tint: rgba(140, 78, 39, 0.10);
-      --svg-warm: #8C4E27;
+    :root[data-skin="espresso"] {
+      --bg-main: #171412;
+      --bg-panel: #201C19;
+      --bg-slot: #110E0D;
+      --bg-focus: #2A2420;
+      --ink-main: #EFEAE0;
+      --ink-body: #C8BFB3;
+      --ink-muted: #8F8478;
+      --ink-faint: #675E54;
+      --accent: #C8B48E;
+      --accent-warm: #C98B5E;
+      --accent-tint: rgba(200, 180, 142, 0.12);
+      --btn-bg: #362D25;
+      --btn-border: #786A59;
+      --btn-ink: #EFEAE0;
+      --rule: #3A322C;
+      --rule-soft: #29231F;
+      --sem-ok: #7C9A7E;
+      --sem-err: #B56E61;
+      --sel-bg: rgba(200, 180, 142, 0.24);
+      --svg-bg: #13100E;
+      --svg-card: #201C19;
+      --svg-fill-dark: #C8B48E;
+      --svg-ink-on-dark: #171412;
+      --sprocket-hole: #110E0D;
+      --slate-stripe-a: #2B241F;
+      --slate-stripe-b: #4B3D31;
       --font-body: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
       --font-italic: 'Cormorant Garamond Italic', 'Noto Serif SC', Georgia, serif;
       --font-roman: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
@@ -94,613 +85,951 @@
       --r-btn: 6px;
     }
 
-    :root[data-skin="parchment"] {
-      --desk-bg: #17100A;
-      --folio-bg: #D7C6A7;
-      --folio-edge: #C4AF8A;
-      --folio-tex: url('./assets/tex-vellum-base.webp');
-      --folio-tex-opacity: 0.42;
-      --surface: #DFCFAF;
-      --surface-recess: #C9B590;
-      --surface-hover: #E5D7BC;
-      --ink: #241911;
-      --ink-body: #3A2A1D;
-      --ink-muted: #5E4731;
-      --ink-soft: #7E6549;
-      --accent: #5C3D24;
-      --accent-aux: #8E6E3E;
-      --accent-soft: #8E6E3E;
-      --btn-bg: #352315;
-      --btn-ink: #EFE2CC;
-      --line: #A78E67;
-      --line-soft: rgba(110, 80, 37, 0.24);
-      --sel-bg: rgba(142, 110, 62, 0.28);
-      --svg-bg: #CEBA96;
-      --svg-card: #E2D3B5;
-      --svg-fill-dark: #352315;
-      --svg-ink-on-dark: #EFE2CC;
-      --svg-tint: rgba(92, 61, 36, 0.11);
-      --svg-warm: #8E6E3E;
+    :root[data-skin="darkroom"] {
+      --bg-main: #141517;
+      --bg-panel: #1C1E21;
+      --bg-slot: #0F1012;
+      --bg-focus: #24272B;
+      --ink-main: #ECEEF1;
+      --ink-body: #BEC3CA;
+      --ink-muted: #888F99;
+      --ink-faint: #5F6670;
+      --accent: #D2D6DC;
+      --accent-warm: #BFA16A;
+      --accent-tint: rgba(210, 214, 220, 0.11);
+      --btn-bg: #2B2F36;
+      --btn-border: #6F7680;
+      --btn-ink: #ECEEF1;
+      --rule: #343A42;
+      --rule-soft: #25292F;
+      --sem-ok: #6A9985;
+      --sem-err: #B86D6D;
+      --sel-bg: rgba(210, 214, 220, 0.22);
+      --svg-bg: #111315;
+      --svg-card: #1C1E21;
+      --svg-fill-dark: #D2D6DC;
+      --svg-ink-on-dark: #141517;
+      --sprocket-hole: #0D0E10;
+      --slate-stripe-a: #202327;
+      --slate-stripe-b: #3A4048;
     }
 
-    :root[data-skin="espresso"] {
-      --desk-bg: #110E0D;
-      --folio-bg: #171412;
-      --folio-edge: #120F0E;
-      --folio-tex: url('./assets/tex-leather-spine.webp');
-      --folio-tex-opacity: 0.24;
-      --surface: #201C19;
-      --surface-recess: #110E0D;
-      --surface-hover: #2A2420;
-      --ink: #EFEAE0;
-      --ink-body: #C7BEB2;
-      --ink-muted: #8F8478;
-      --ink-soft: #6C6258;
-      --accent: #C8B48E;
-      --accent-aux: #87796B;
-      --accent-soft: #87796B;
-      --btn-bg: #362D25;
-      --btn-ink: #EFEAE0;
-      --line: #3A322C;
-      --line-soft: #29231F;
-      --sel-bg: rgba(200, 180, 142, 0.22);
-      --svg-bg: #13100E;
-      --svg-card: #201C19;
-      --svg-fill-dark: #C8B48E;
-      --svg-ink-on-dark: #171412;
-      --svg-tint: rgba(200, 180, 142, 0.12);
-      --svg-warm: #C8B48E;
+    :root[data-skin="linen"] {
+      --bg-main: #F7F4EE;
+      --bg-panel: #FCFBF7;
+      --bg-slot: #EDE7DC;
+      --bg-focus: #F2ECE2;
+      --ink-main: #1C1916;
+      --ink-body: #3B352F;
+      --ink-muted: #6E655B;
+      --ink-faint: #968C81;
+      --accent: #8C4E27;
+      --accent-warm: #8C4E27;
+      --accent-tint: rgba(140, 78, 39, 0.10);
+      --btn-bg: #8C4E27;
+      --btn-border: #8C4E27;
+      --btn-ink: #FCFBF7;
+      --rule: #CFC7BA;
+      --rule-soft: #E5DED2;
+      --sem-ok: #435E4A;
+      --sem-err: #8A4133;
+      --sel-bg: rgba(140, 78, 39, 0.18);
+      --svg-bg: #F1ECE3;
+      --svg-card: #FCFBF7;
+      --svg-fill-dark: #1C1916;
+      --svg-ink-on-dark: #F7F4EE;
+      --sprocket-hole: #E0D8CA;
+      --slate-stripe-a: #E8E1D5;
+      --slate-stripe-b: #CFC7BA;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--desk-bg); color: var(--ink-body); font-family: var(--font-body);
-      font-size: 15px; font-weight: 540; line-height: 1.82; letter-spacing: 0.015em;
-      font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased;
+      background: var(--bg-main);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 540;
+      line-height: 1.84;
+      letter-spacing: 0.015em;
+      font-variant-numeric: lining-nums tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    ::selection { background: var(--sel-bg); color: var(--ink); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
-    ::-webkit-scrollbar-button { display: none; }
+    ::selection { background: var(--sel-bg); color: var(--ink-main); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 999px; }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 40; height: 40px;
-      background: var(--desk-bg); border-bottom: 1px solid rgba(207, 199, 186, 0.18);
+    /* ==========================================================================
+       1. 顶部实时时间码走带条 (46px, 单行锁死)
+       ========================================================================== */
+    .tc-bar {
+      position: sticky; top: 0; z-index: 60;
+      height: 46px; padding: 0 24px;
+      background: var(--bg-slot);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      white-space: nowrap;
+    }
+    .suite-nav { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .suite-pill {
+      font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 4px 9px; border-radius: 4px; border: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .suite-pill:hover { color: var(--ink-main); border-color: var(--rule); }
+    .suite-pill.is-here {
+      color: var(--ink-main); background: var(--bg-panel); border-color: var(--btn-border);
+      font-weight: 650;
+    }
+    .suite-sep { color: var(--ink-faint); font-size: 10px; }
+
+    .tc-center {
+      display: flex; align-items: center; gap: 14px; flex: 1; max-width: 560px; min-width: 0;
+    }
+    .tc-readout {
+      font-family: var(--font-italic); font-size: 13.5px; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.08em;
+      background: var(--bg-panel); border: 1px solid var(--rule);
+      border-radius: 4px; padding: 2px 10px; flex-shrink: 0;
+    }
+    .tc-markers {
+      display: flex; align-items: center; gap: 6px; overflow: hidden;
+    }
+    .tc-mark {
+      font-size: 12.2px; color: var(--ink-muted); text-decoration: none;
+      padding: 2px 8px; border-radius: 4px; border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tc-mark:hover { color: var(--ink-main); }
+    .tc-mark.is-active { color: var(--ink-main); border-bottom-color: var(--accent-warm); font-weight: 650; }
+    .tc-mark-code { font-family: var(--font-roman); font-size: 10px; color: var(--accent); margin-right: 4px; }
+
+    .tc-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .skin-seg {
+      display: inline-flex; background: var(--bg-panel); border: 1px solid var(--rule);
+      border-radius: var(--r-btn); padding: 2px; gap: 2px;
+    }
+    .skin-btn {
+      background: transparent; border: none; color: var(--ink-muted);
+      font-family: var(--font-body); font-size: 12px; padding: 2px 8px; border-radius: 4px; cursor: pointer;
+    }
+    .skin-btn.is-active { background: var(--btn-bg); color: var(--btn-ink); border: 1px solid var(--btn-border); }
+    .tb-link {
+      font-size: 12.6px; color: var(--ink-main); text-decoration: none;
+      padding: 3px 10px; border-radius: var(--r-btn); border: 1px solid var(--rule);
+      background: var(--bg-panel);
+    }
+    .tb-link:hover { border-color: var(--accent); }
+    .tb-link.is-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border); }
+
+    /* 滚动进度细游标线 */
+    .playhead-rail {
+      position: sticky; top: 46px; z-index: 59;
+      height: 2px; background: var(--rule-soft); width: 100%;
+    }
+    .playhead-fill {
+      height: 100%; width: 0%; background: var(--accent-warm);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       2. 宽银幕放映室 Hero + 底部胶片划帧条
+       ========================================================================== */
+    .reel-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 46px 28px 64px;
+    }
+    .screening-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 26px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-roman);
+      font-size: 11.5px; letter-spacing: 0.24em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 40px; font-weight: 660; color: var(--ink-main);
+      line-height: 1.12; letter-spacing: 0.05em;
+    }
+    .hero-roman-tag {
+      font-family: var(--font-roman); font-size: 19px; font-weight: 500;
+      letter-spacing: 0.2em; color: var(--ink-muted); margin-left: 14px;
+    }
+    .hero-lead {
+      font-size: 16.2px; color: var(--ink-body); max-width: 660px; margin-top: 10px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: var(--r-btn);
+      font-family: var(--font-body); font-size: 13.8px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid var(--rule); background: var(--bg-panel); color: var(--ink-main);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--bg-focus); }
+    .btn-primary {
+      background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    /* 监视器主体 */
+    .monitor-console {
+      background: var(--bg-slot);
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .monitor-hud {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 22px; white-space: nowrap; overflow: hidden;
+      padding: 8px 16px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12.2px; color: var(--ink-muted);
     }
-    .tb-brand { display: flex; align-items: center; gap: 10px; color: #F4EFE6; text-decoration: none; }
-    .tb-mark { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: #C98B5E; }
-    .tb-title { font-family: var(--font-roman); font-size: 13px; letter-spacing: 0.16em; font-weight: 600; }
-    .tb-sub { font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.14em; color: #A69C90; padding-left: 10px; border-left: 1px solid rgba(207, 199, 186, 0.22); }
-    .tb-right { display: flex; align-items: center; gap: 10px; }
-    .skin-seg { display: inline-flex; border: 1px solid rgba(207, 199, 186, 0.26); border-radius: var(--r-btn); overflow: hidden; }
-    .skin-btn { background: transparent; border: none; color: #B8AEA2; font-family: var(--font-body); font-size: 12.5px; padding: 3px 10px; cursor: pointer; }
-    .skin-btn + .skin-btn { border-left: 1px solid rgba(207, 199, 186, 0.18); }
-    .skin-btn:hover { color: #F7F4EE; }
-    .skin-btn.is-active { background: rgba(201, 139, 94, 0.24); color: #F7F4EE; font-weight: 600; }
-    .tb-link { display: inline-flex; align-items: center; gap: 5px; color: #E2DBD1; text-decoration: none; font-size: 12.5px; padding: 3px 10px; border: 1px solid rgba(207, 199, 186, 0.26); border-radius: var(--r-btn); }
-    .tb-link:hover { background: rgba(247, 244, 238, 0.10); }
-    .tb-link.is-primary { background: #C98B5E; color: #1C1916; border-color: #C98B5E; font-weight: 650; }
-
-    .stage-outer { padding: 24px 18px 44px; display: flex; justify-content: center; }
-    .folio-book {
-      position: relative; width: 100%; max-width: 1180px;
-      background: var(--folio-bg); border: 1px solid var(--line); border-radius: var(--r);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34), 4px 4px 0 -1px var(--folio-edge), 5px 5px 0 0 var(--line);
-      overflow: clip;
+    .hud-left { display: flex; align-items: center; gap: 10px; }
+    .rec-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm);
     }
-    .folio-book::before {
-      content: ""; position: absolute; inset: 0; background-image: var(--folio-tex);
-      background-repeat: repeat; opacity: var(--folio-tex-opacity); pointer-events: none; z-index: 0;
+    .hud-code { font-family: var(--font-italic); color: var(--accent); letter-spacing: 0.06em; }
+    .monitor-screen {
+      position: relative;
+      background: var(--bg-slot);
+      padding: 14px 16px 12px;
+      cursor: zoom-in;
     }
-    .folio-inner { position: relative; z-index: 1; margin: 12px; border: 1px solid var(--line-soft); border-radius: 3px; padding: 28px 34px 36px; }
-    /* 顶部与底部极细胶片齿孔刻标 */
-    .sprocket-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft);
-      font-family: var(--font-roman); font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-soft);
+    .monitor-frame {
+      position: relative;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      overflow: hidden;
     }
-    .sprocket-dots { display: flex; gap: 8px; }
-    .sprocket-dots span { width: 10px; height: 5px; border-radius: 1.5px; border: 1px solid var(--line); display: inline-block; }
-
-    .folio-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 38px; align-items: start; }
-    .codex-rail { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 24px; }
-    .rail-kicker { font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.20em; color: var(--ink-soft); margin-bottom: 10px; }
-    .toc-list { list-style: none; border-left: 1px solid var(--line); }
-    .toc-link { display: flex; align-items: baseline; gap: 10px; padding: 7px 0 7px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-muted); text-decoration: none; font-size: 13.5px; line-height: 1.4; }
-    .toc-link:hover { color: var(--ink); }
-    .toc-link.is-active { color: var(--ink); font-weight: 650; border-left-color: var(--accent); }
-    .toc-roman { font-family: var(--font-roman); font-size: 11.5px; letter-spacing: 0.10em; color: var(--accent); min-width: 22px; }
-    .meta-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 15px; }
-    .meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; font-size: 12.8px; border-bottom: 1px solid var(--line-soft); }
-    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .meta-k { color: var(--ink-muted); }
-    .meta-v { color: var(--ink); font-family: var(--font-italic); font-weight: 600; text-align: right; }
-
-    .content-col { min-width: 0; }
-    .hero { padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
-    .hero-eyebrow { font-family: var(--font-roman); font-size: 11.5px; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 10px; }
-    .hero-title { font-size: 34px; font-weight: 680; color: var(--ink); line-height: 1.18; letter-spacing: 0.04em; margin-bottom: 10px; }
-    .hero-en { font-family: var(--font-roman); font-size: 16px; font-weight: 500; letter-spacing: 0.16em; color: var(--ink-muted); margin-left: 10px; }
-    .hero-lead { font-size: 16px; color: var(--ink-body); max-width: 650px; margin-bottom: 20px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: var(--r-btn); font-family: var(--font-body); font-size: 13.8px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-    .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
-    .btn-primary:hover { opacity: 0.92; background: var(--btn-bg); color: var(--btn-ink); }
-
-    .hero-stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
-    .hero-shot-wrap { position: relative; border-radius: 3px; overflow: hidden; border: 1px solid var(--line-soft); cursor: zoom-in; background: var(--surface-recess); }
-    .hero-shot-wrap img { display: block; width: 100%; height: auto; }
-    .shot-hint { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(28, 25, 22, 0.80); color: #F7F4EE; font-size: 12px; pointer-events: none; }
-    .hero-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; }
-    .hero-tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill-btn { background: var(--surface-recess); border: 1px solid var(--line-soft); border-radius: 999px; color: var(--ink-muted); font-family: var(--font-body); font-size: 12.5px; padding: 4px 12px; cursor: pointer; }
-    .pill-btn:hover { color: var(--ink); border-color: var(--line); }
-    .pill-btn.is-active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
-    .hero-cap { font-size: 12.8px; color: var(--ink-muted); }
-
-    .chapter { padding-bottom: 34px; margin-bottom: 34px; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 56px; }
-    .chapter:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .chapter-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-    .chapter-roman { font-family: var(--font-roman); font-size: 18px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent); }
-    .chapter-title { font-size: 22px; font-weight: 680; color: var(--ink); line-height: 1.3; }
-
-    .prose-stack { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
-    .prose-stack p { font-size: 15.6px; line-height: 1.94; color: var(--ink-body); }
-    .positioning-plate { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 15px 18px; }
-    .positioning-kicker { font-size: 12px; font-weight: 650; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 4px; }
-    .positioning-text { font-size: 17.5px; font-weight: 660; color: var(--ink); line-height: 1.45; }
-
-    .fig-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .fig-title { font-size: 14.5px; font-weight: 660; color: var(--ink); padding-left: 10px; border-left: 3px solid var(--accent); }
-    .fig-tag { font-family: var(--font-roman); font-size: 10.5px; letter-spacing: 0.16em; color: var(--ink-soft); }
-    .figure-box { background: var(--svg-bg); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 10px; margin-bottom: 22px; }
-    .figure-box svg { display: block; width: 100%; height: auto; }
-    .fig-caption { text-align: center; font-size: 12.8px; color: var(--ink-muted); margin-top: 8px; }
-
-    .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 26px; }
-    .entry-cell { padding-top: 12px; border-top: 1px solid var(--line); }
-    .entry-head { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
-    .entry-seal { width: 24px; height: 24px; border-radius: var(--r); background: var(--btn-bg); color: var(--btn-ink); font-size: 12.5px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .entry-title { font-size: 16px; font-weight: 670; color: var(--ink); }
-    .entry-body { font-size: 14.4px; line-height: 1.82; color: var(--ink-body); }
-
-    .script-folio {
-      display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 14px; margin-bottom: 22px; align-items: stretch;
+    .monitor-frame img { display: block; width: 100%; height: auto; }
+    .monitor-corner {
+      position: absolute; width: 12px; height: 12px; pointer-events: none;
+      border-color: var(--accent); border-style: solid; border-width: 0; opacity: 0.72;
     }
-    .script-pad {
-      background: var(--surface-recess); border: 1px solid var(--line-soft); border-radius: var(--r);
-      padding: 14px 16px; font-family: var(--font-italic); font-size: 13.4px; line-height: 1.72;
-      color: var(--ink); white-space: pre-wrap; overflow-x: auto;
+    .monitor-corner.tl { top: 8px; left: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .monitor-corner.tr { top: 8px; right: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .monitor-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .monitor-corner.br { bottom: 8px; right: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+    .monitor-cap-float {
+      position: absolute; left: 14px; bottom: 14px;
+      background: rgba(17, 14, 13, 0.82); color: #EFEAE0;
+      border: 1px solid rgba(200, 180, 142, 0.35); border-radius: 4px;
+      padding: 4px 12px; font-size: 12.8px; pointer-events: none;
     }
-    .script-pad .cm { color: var(--ink-muted); }
-    .script-pad .kw { color: var(--accent); font-weight: 680; }
-    .script-preview { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .script-preview img { display: block; width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--line-soft); cursor: zoom-in; }
-    .script-note { font-size: 13px; color: var(--ink-muted); }
 
-    .workflow-wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: stretch; margin-top: 18px; }
-    .wf-steps { display: flex; flex-direction: column; gap: 8px; }
-    .wf-btn { text-align: left; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 11px 13px; cursor: pointer; font-family: var(--font-body); }
-    .wf-btn:hover { border-color: var(--line); background: var(--surface-hover); }
-    .wf-btn.is-active { border-color: var(--accent); border-left: 3px solid var(--accent); background: var(--surface-hover); }
-    .wf-step-num { font-family: var(--font-roman); font-size: 10.5px; letter-spacing: 0.16em; color: var(--accent); }
-    .wf-step-title { font-size: 14.8px; font-weight: 660; color: var(--ink); margin-top: 2px; }
-    .wf-step-desc { font-size: 12.8px; color: var(--ink-muted); line-height: 1.55; margin-top: 4px; }
-    .wf-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .wf-img-box { border-radius: 3px; overflow: hidden; border: 1px solid var(--line-soft); cursor: zoom-in; }
-    .wf-img-box img { display: block; width: 100%; height: auto; }
-    .wf-io { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.8px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
-    .wf-io strong { color: var(--ink); font-weight: 650; }
+    /* 胶片齿孔 + 划帧缩略条 */
+    .sprocket-strip {
+      height: 14px; background: var(--bg-panel);
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; gap: 10px;
+    }
+    .sprocket-strip span {
+      width: 14px; height: 6px; border-radius: 1.5px;
+      background: var(--sprocket-hole); border: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .filmstrip-row {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; padding: 12px 16px; background: var(--bg-panel);
+    }
+    .film-thumb {
+      background: var(--bg-slot); border: 1px solid var(--rule);
+      border-radius: 4px; padding: 5px; cursor: pointer; text-align: left;
+      font-family: var(--font-body); transition: border-color 0.15s, background 0.15s;
+    }
+    .film-thumb:hover { border-color: var(--accent); background: var(--bg-focus); }
+    .film-thumb.is-active { border-color: var(--accent-warm); box-shadow: inset 0 0 0 1px var(--accent-warm); }
+    .film-thumb img { display: block; width: 100%; height: auto; border-radius: 2px; opacity: 0.78; }
+    .film-thumb.is-active img, .film-thumb:hover img { opacity: 1; }
+    .film-thumb-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-top: 5px; gap: 6px;
+    }
+    .film-thumb-name { font-size: 12px; color: var(--ink-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .film-thumb-tc { font-family: var(--font-italic); font-size: 11px; color: var(--accent); flex-shrink: 0; }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .gal-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; cursor: zoom-in; }
-    .gal-card:hover { border-color: var(--accent); }
-    .gal-card img { display: block; width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--line-soft); }
-    .gal-meta { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 4px 2px; gap: 8px; }
-    .gal-title { font-size: 13.8px; font-weight: 650; color: var(--ink); }
-    .gal-sub { font-size: 12px; color: var(--ink-muted); }
+    /* ==========================================================================
+       3. 胶片章隔带 & 章节排布
+       ========================================================================== */
+    .reel-divider {
+      margin: 54px 0 36px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .reel-divider-line { flex: 1; height: 1px; background: var(--rule); }
+    .reel-divider-label {
+      font-family: var(--font-roman); font-size: 11.5px; letter-spacing: 0.22em;
+      color: var(--accent); display: inline-flex; align-items: center; gap: 10px;
+    }
+    .reel-section { scroll-margin-top: 66px; }
 
-    .dl-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .dl-title { font-size: 16.5px; font-weight: 670; color: var(--ink); }
-    .dl-desc { font-size: 14px; color: var(--ink-body); line-height: 1.75; }
-    .hash-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-recess); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 6px 10px; font-family: var(--font-italic); font-size: 12px; color: var(--ink-muted); }
+    /* M1 错列开篇：左大题 + 右 56ch 叙事 */
+    .essay-split {
+      display: grid; grid-template-columns: 320px minmax(0, 1fr);
+      gap: 44px; align-items: start;
+    }
+    .essay-aside-title {
+      font-size: 27px; font-weight: 660; color: var(--ink-main);
+      line-height: 1.32; margin-bottom: 16px;
+    }
+    .essay-aside-note {
+      padding-left: 14px; border-left: 2px solid var(--accent-warm);
+      font-size: 14.5px; color: var(--ink-muted); line-height: 1.75;
+    }
+    .prose-stack { display: flex; flex-direction: column; gap: 18px; max-width: 650px; }
+    .prose-stack p { font-size: 15.8px; line-height: 1.94; color: var(--ink-body); }
+
+    /* ==========================================================================
+       4. M2 专属核心交互：「动手删一刀」活体花括号演示台
+       ========================================================================== */
+    .lab-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
+    }
+    .sec-title { font-size: 25px; font-weight: 660; color: var(--ink-main); line-height: 1.28; }
+    .sec-sub { font-size: 14.4px; color: var(--ink-muted); margin-top: 4px; }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lab-btn {
+      background: var(--bg-panel); border: 1px solid var(--rule); color: var(--ink-main);
+      font-family: var(--font-body); font-size: 13.2px; font-weight: 600;
+      padding: 7px 14px; border-radius: var(--r-btn); cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lab-btn:hover { border-color: var(--accent); background: var(--bg-focus); }
+    .lab-btn.is-active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border); }
+
+    .brace-lab {
+      display: grid; grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px; align-items: stretch;
+      background: var(--bg-panel); border: 1px solid var(--rule);
+      border-radius: var(--r); padding: 18px;
+    }
+    .lab-script {
+      background: var(--bg-slot); border: 1px solid var(--rule-soft);
+      border-radius: 4px; padding: 14px 16px;
+      font-family: var(--font-italic); font-size: 13.4px; line-height: 1.72;
+      color: var(--ink-body); white-space: pre-wrap;
+    }
+    .lab-line { display: block; padding: 1px 6px; border-radius: 3px; transition: background 0.25s, color 0.25s; }
+    .lab-line .kw { color: var(--accent); font-weight: 650; }
+    .lab-line .cm { color: var(--ink-faint); }
+    .lab-line.is-lit { background: var(--accent-tint); color: var(--ink-main); }
+
+    .lab-timeline {
+      background: var(--bg-slot); border: 1px solid var(--rule-soft);
+      border-radius: 4px; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .tl-status-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft);
+    }
+    .tl-status-text { font-size: 13.6px; color: var(--ink-main); font-weight: 600; }
+    .tl-badge {
+      font-family: var(--font-italic); font-size: 12.2px;
+      padding: 2px 10px; border-radius: 999px;
+      border: 1px solid var(--rule); color: var(--accent);
+    }
+    .tl-badge.is-ok { border-color: var(--sem-ok); color: var(--sem-ok); }
+    .tl-badge.is-err { border-color: var(--sem-err); color: var(--sem-err); }
+
+    .tl-tracks { display: flex; flex-direction: column; gap: 10px; }
+    .tl-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; }
+    .tl-label { font-size: 12px; color: var(--ink-muted); text-align: right; }
+    .tl-lane {
+      position: relative; height: 34px;
+      background: var(--bg-panel); border: 1px solid var(--rule-soft); border-radius: 3px;
+      overflow: hidden;
+    }
+    .tl-clip {
+      position: absolute; top: 4px; height: 24px; border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11.4px; font-weight: 600; white-space: nowrap; overflow: hidden;
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), width 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.25s ease;
+    }
+    .tl-clip.is-attached {
+      background: var(--accent-tint); border: 1px solid var(--accent-warm); color: var(--ink-main);
+    }
+    .tl-clip.is-drifted {
+      background: rgba(181, 110, 97, 0.16); border: 1px dashed var(--sem-err); color: var(--sem-err);
+    }
+    .tl-clip.is-main {
+      background: var(--btn-bg); border: 1px solid var(--btn-border); color: var(--btn-ink);
+    }
+    .tl-clip.is-silence {
+      background: transparent; border: 1px dashed var(--accent-warm); color: var(--accent-warm);
+    }
+    .tl-clip.is-bgm {
+      background: var(--bg-focus); border: 1px solid var(--rule); color: var(--ink-muted);
+    }
+    .tl-mark-pin {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent-warm);
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tl-ruler {
+      display: flex; justify-content: space-between; padding-left: 84px;
+      font-family: var(--font-italic); font-size: 11px; color: var(--ink-faint);
+    }
+
+    /* 四列无框纵线特性条（区别于 2x2 卡片） */
+    .craft-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0; margin-top: 26px;
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    }
+    .craft-col {
+      padding: 20px 20px 22px 0;
+      border-right: 1px solid var(--rule-soft);
+    }
+    .craft-col:not(:first-child) { padding-left: 20px; }
+    .craft-col:last-child { border-right: none; padding-right: 0; }
+    .craft-kicker {
+      font-family: var(--font-italic); font-size: 12px; color: var(--accent); margin-bottom: 6px;
+    }
+    .craft-col h3 { font-size: 16px; font-weight: 660; color: var(--ink-main); margin-bottom: 8px; }
+    .craft-col p { font-size: 13.8px; line-height: 1.76; color: var(--ink-body); }
+
+    /* ==========================================================================
+       5. M3 架构图 + 交错式左右双镜头实景解析
+       ========================================================================== */
+    .figure-frame {
+      background: var(--svg-bg); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 16px 16px 12px; margin: 18px 0 30px;
+    }
+    .figure-frame svg { display: block; width: 100%; height: auto; }
+    .fig-cap { text-align: center; font-size: 12.8px; color: var(--ink-muted); margin-top: 10px; }
+
+    .split-feature {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px; align-items: center; margin-bottom: 32px;
+    }
+    .split-feature.is-flip { grid-template-columns: 0.85fr 1.15fr; }
+    .split-shot {
+      background: var(--bg-panel); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 8px; cursor: zoom-in;
+    }
+    .split-shot img { display: block; width: 100%; height: auto; border-radius: 3px; }
+    .split-copy h3 { font-size: 20px; font-weight: 660; color: var(--ink-main); margin-bottom: 10px; }
+    .split-copy p { font-size: 14.8px; line-height: 1.86; color: var(--ink-body); margin-bottom: 12px; }
+    .inline-code {
+      font-family: var(--font-italic); background: var(--bg-panel);
+      border: 1px solid var(--rule); border-radius: 4px;
+      padding: 1px 6px; color: var(--ink-main); font-size: 13.4px;
+    }
+
+    /* ==========================================================================
+       6. M4 暗房印样接触表画廊 (Contact Sheet)
+       ========================================================================== */
+    .contact-sheet {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-top: 18px;
+    }
+    .cs-card {
+      background: var(--bg-slot); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 10px; cursor: zoom-in; transition: border-color 0.15s;
+    }
+    .cs-card:hover { border-color: var(--accent-warm); }
+    .cs-card.is-wide { grid-column: span 2; }
+    .cs-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: var(--font-roman); font-size: 10.5px; letter-spacing: 0.14em;
+      color: var(--accent); margin-bottom: 7px;
+    }
+    .cs-card img { display: block; width: 100%; height: auto; border-radius: 2px; border: 1px solid var(--rule-soft); }
+    .cs-foot { margin-top: 8px; font-size: 13.4px; color: var(--ink-main); font-weight: 620; }
+    .cs-sub { font-size: 12.2px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* ==========================================================================
+       7. M5 场记板式母带交付区 (Master Output Slate)
+       ========================================================================== */
+    .slate-box {
+      background: var(--bg-panel); border: 1px solid var(--rule);
+      border-radius: var(--r); overflow: hidden; margin-top: 18px;
+    }
+    .slate-clapper {
+      height: 22px;
+      background: repeating-linear-gradient(
+        -52deg,
+        var(--slate-stripe-a) 0px, var(--slate-stripe-a) 18px,
+        var(--slate-stripe-b) 18px, var(--slate-stripe-b) 36px
+      );
+      border-bottom: 1px solid var(--rule);
+    }
+    .slate-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 0;
+    }
+    .slate-col { padding: 24px 26px; }
+    .slate-col:first-child { border-right: 1px solid var(--rule); }
+    .slate-kicker {
+      font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.18em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .slate-title { font-size: 20px; font-weight: 660; color: var(--ink-main); margin-bottom: 10px; }
+    .slate-meta-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      margin: 14px 0 18px;
+    }
+    .slate-cell { padding: 9px 10px 9px 0; border-right: 1px solid var(--rule-soft); }
+    .slate-cell:not(:first-child) { padding-left: 12px; }
+    .slate-cell:last-child { border-right: none; }
+    .slate-cell-k { font-family: var(--font-roman); font-size: 10px; letter-spacing: 0.14em; color: var(--ink-faint); }
+    .slate-cell-v { font-family: var(--font-italic); font-size: 14px; font-weight: 600; color: var(--ink-main); }
+    .hash-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-slot); border: 1px solid var(--rule-soft); border-radius: var(--r);
+      padding: 7px 10px; font-family: var(--font-italic); font-size: 12px; color: var(--ink-muted);
+      margin-top: 14px;
+    }
     .hash-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .copy-btn { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font-family: var(--font-body); font-size: 12px; padding: 2px 8px; cursor: pointer; flex-shrink: 0; }
-    .inline-code { font-family: var(--font-italic); background: var(--surface-recess); border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 6px; color: var(--ink); font-size: 13.6px; }
-    .boundary-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; margin-bottom: 18px; }
-    .boundary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-    .boundary-list li { padding-left: 14px; position: relative; }
-    .boundary-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-    .epigraph { border-left: 3px solid var(--accent); background: var(--surface); border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); border-radius: 0 var(--r) var(--r) 0; padding: 13px 18px; font-size: 15px; font-weight: 600; color: var(--ink); }
-    .doc-footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-soft); }
+    .copy-btn {
+      background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 4px;
+      color: var(--ink-main); font-family: var(--font-body); font-size: 12px;
+      padding: 2px 9px; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
 
-    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(20, 16, 14, 0.90); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .cli-pad {
+      background: var(--bg-slot); border: 1px solid var(--rule-soft); border-radius: 4px;
+      padding: 12px 14px; font-family: var(--font-italic); font-size: 13px;
+      line-height: 1.75; color: var(--ink-body); white-space: pre-wrap; margin: 12px 0 14px;
+    }
+    .boundary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--ink-body); }
+    .boundary-list li { padding-left: 14px; position: relative; }
+    .boundary-list li::before {
+      content: ""; position: absolute; left: 0; top: 10px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent-warm);
+    }
+
+    .epigraph-line {
+      margin-top: 32px; padding: 16px 20px;
+      border-left: 3px solid var(--accent-warm);
+      background: var(--bg-panel); border-radius: 0 var(--r) var(--r) 0;
+      font-size: 15.6px; font-weight: 600; color: var(--ink-main);
+    }
+    .suite-footer {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--rule);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      font-size: 12.8px; color: var(--ink-muted);
+    }
+    .suite-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .suite-footer-links a { color: var(--ink-body); text-decoration: none; }
+    .suite-footer-links a:hover { color: var(--accent); }
+
+    /* 灯箱 */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(14, 12, 11, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
     .lightbox.open { display: flex; }
     .lb-inner { max-width: 1240px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .lb-img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: var(--r); border: 1px solid rgba(247, 244, 238, 0.22); }
-    .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #F0EBE2; font-size: 13.5px; }
+    .lb-img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: var(--r); border: 1px solid rgba(239, 234, 224, 0.22); }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #EFEAE0; font-size: 13.5px; }
     .lb-btns { display: flex; gap: 8px; }
-    .lb-btn { background: rgba(247, 244, 238, 0.12); border: 1px solid rgba(247, 244, 238, 0.28); color: #F7F4EE; border-radius: var(--r-btn); padding: 4px 12px; cursor: pointer; font-family: var(--font-body); font-size: 13px; }
+    .lb-btn {
+      background: rgba(239, 234, 224, 0.12); border: 1px solid rgba(239, 234, 224, 0.28);
+      color: #EFEAE0; border-radius: var(--r-btn); padding: 4px 12px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px;
+    }
 
-    @media (max-width: 960px) {
-      .folio-grid, .script-folio, .workflow-wrap, .entry-grid, .gallery-grid { grid-template-columns: 1fr; }
-      .codex-rail { position: static; }
-      .tb-sub { display: none; }
+    @media (max-width: 980px) {
+      .tc-markers { display: none; }
+      .screening-head, .essay-split, .brace-lab, .split-feature, .split-feature.is-flip, .slate-grid { grid-template-columns: 1fr; }
+      .slate-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+      .craft-strip { grid-template-columns: repeat(2, 1fr); }
+      .craft-col { border-right: none; border-bottom: 1px solid var(--rule-soft); padding: 16px 0 !important; }
+      .contact-sheet { grid-template-columns: 1fr; }
+      .cs-card.is-wide { grid-column: span 1; }
+      .filmstrip-row { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="tb-brand" href="#top">
-      <span class="tb-mark" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-          <line x1="8" y1="4" x2="8" y2="20"></line>
-          <line x1="16" y1="4" x2="16" y2="20"></line>
-          <polygon points="10.5,9.5 14.5,12 10.5,14.5" fill="currentColor" stroke="none"></polygon>
-        </svg>
-      </span>
-      <span class="tb-title">LOGOCUT · II</span>
-      <span class="tb-sub">TIMELINE CURSOR VIDEO EDITOR</span>
-    </a>
-    <div class="tb-right">
-      <div class="skin-seg" role="group" aria-label="阅读色盘">
-        <button class="skin-btn is-active" type="button" data-skin-target="linen">亚麻</button>
-        <button class="skin-btn" type="button" data-skin-target="parchment">羊皮</button>
-        <button class="skin-btn" type="button" data-skin-target="espresso">浓咖</button>
+  <header class="tc-bar">
+    <nav class="suite-nav" aria-label="Logo Suite 系列导航">
+      <a class="suite-pill" href="https://systemsssx.github.io/logocad/">I · LOGOCAD</a>
+      <span class="suite-sep">/</span>
+      <a class="suite-pill is-here" href="#top">II · LOGOCUT</a>
+      <span class="suite-sep">/</span>
+      <a class="suite-pill" href="https://systemsssx.github.io/logoview/">III · LOGOVIEW</a>
+    </nav>
+
+    <div class="tc-center">
+      <span class="tc-readout" id="tcReadout">00:00:00:00</span>
+      <div class="tc-markers" id="tcMarkers">
+        <a class="tc-mark is-active" href="#sec-1"><span class="tc-mark-code">M1</span>开场</a>
+        <a class="tc-mark" href="#sec-2"><span class="tc-mark-code">M2</span>粘附</a>
+        <a class="tc-mark" href="#sec-3"><span class="tc-mark-code">M3</span>管线</a>
+        <a class="tc-mark" href="#sec-4"><span class="tc-mark-code">M4</span>印样</a>
+        <a class="tc-mark" href="#sec-5"><span class="tc-mark-code">M5</span>母带</a>
+      </div>
+    </div>
+
+    <div class="tc-right">
+      <div class="skin-seg" role="group" aria-label="暗室色盘">
+        <button class="skin-btn is-active" type="button" data-skin-target="espresso">浓咖</button>
+        <button class="skin-btn" type="button" data-skin-target="darkroom">暗房</button>
+        <button class="skin-btn" type="button" data-skin-target="linen">亚麻</button>
       </div>
       <a class="tb-link" href="https://github.com/systemsssx/logocut" target="_blank" rel="noopener">仓库</a>
       <a class="tb-link is-primary" href="https://github.com/systemsssx/logocut/releases/tag/v2.1.0" target="_blank" rel="noopener">下载</a>
     </div>
   </header>
+  <div class="playhead-rail"><div class="playhead-fill" id="playheadFill"></div></div>
 
-  <div class="stage-outer" id="top">
-    <div class="folio-book">
-      <div class="folio-inner">
-        <div class="sprocket-bar" aria-hidden="true">
-          <span>FOLIO II · SCRIPTED TIMELINE MONOGRAPH</span>
-          <div class="sprocket-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <span>30FPS · NVENC · FCP7 XML</span>
+  <main class="reel-wrap" id="top">
+    <!-- 宽银幕放映室 Hero -->
+    <section class="screening-head">
+      <div>
+        <div class="hero-eyebrow">LOGO SUITE · II — TIMELINE CURSOR VIDEO WORKBENCH</div>
+        <h1 class="hero-title">LogoCut · II<span class="hero-roman-tag">DARKROOM REEL</span></h1>
+        <p class="hero-lead">主线镜头推着时间走，花括号里的字幕空镜跟着镜头走；划过胶片条看帧落标，落稿直出成片或交回 Premiere。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/systemsssx/logocut/releases/download/v2.1.0/LogoCut_Portable_Win64.zip" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>下载绿色版（67.36 MB）</span>
+        </a>
+        <a class="btn" href="https://github.com/systemsssx/logocut/blob/main/AI_EDITING_GUIDE.md" target="_blank" rel="noopener">AI 剪辑协议</a>
+      </div>
+    </section>
+
+    <section class="monitor-console">
+      <div class="monitor-hud">
+        <div class="hud-left">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span class="hud-code" id="monTc">TC 00:00:14:08</span>
+          <span id="monMeta">1920 × 1080 · 30FPS · TIMELINE IR · NVENC</span>
         </div>
+        <span>划过或点击下方胶片格切帧 · 点击监视器放大</span>
+      </div>
 
-        <div class="folio-grid">
-          <aside class="codex-rail">
-            <div>
-              <div class="rail-kicker">CODEX INDEX</div>
-              <ul class="toc-list">
-                <li><a class="toc-link is-active" href="#sec-1"><span class="toc-roman">I</span><span>片头删两秒之后</span></a></li>
-                <li><a class="toc-link" href="#sec-2"><span class="toc-roman">II</span><span>主线与花括号粘附</span></a></li>
-                <li><a class="toc-link" href="#sec-3"><span class="toc-roman">III</span><span>看帧落刀与双出口</span></a></li>
-                <li><a class="toc-link" href="#sec-4"><span class="toc-roman">IV</span><span>剧本与界面实景</span></a></li>
-                <li><a class="toc-link" href="#sec-5"><span class="toc-roman">V</span><span>获取与使用边界</span></a></li>
-              </ul>
-            </div>
-
-            <div class="meta-card">
-              <div class="rail-kicker" style="margin-bottom:6px;">SPECIFICATION</div>
-              <div class="meta-row"><span class="meta-k">平台</span><span class="meta-v">Win 10 / 11 x64</span></div>
-              <div class="meta-row"><span class="meta-k">版本</span><span class="meta-v">v2.1.0</span></div>
-              <div class="meta-row"><span class="meta-k">便携包</span><span class="meta-v">67.36 MB</span></div>
-              <div class="meta-row"><span class="meta-k">出片出口</span><span class="meta-v">MP4 · MOV · WAV</span></div>
-              <div class="meta-row"><span class="meta-k">交接工程</span><span class="meta-v">Premiere XML</span></div>
-            </div>
-          </aside>
-
-          <main class="content-col">
-            <section class="hero">
-              <div class="hero-eyebrow">SCRIPTED LOCAL VIDEO WORKBENCH</div>
-              <h1 class="hero-title">LogoCut · II<span class="hero-en">TIMELINE CURSOR</span></h1>
-              <p class="hero-lead">以时间游标与块内粘附组织的视频剪辑台，改剧本时直接看画面，落稿可出片或进 PR。</p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="https://github.com/systemsssx/logocut/releases/tag/v2.1.0" target="_blank" rel="noopener">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                  <span>下载绿色独立版（67.36 MB）</span>
-                </a>
-                <a class="btn" href="https://github.com/systemsssx/logocut/blob/main/AI_EDITING_GUIDE.md" target="_blank" rel="noopener">阅读 AI 剪辑协议</a>
-                <a class="btn" href="https://github.com/systemsssx/logocut/discussions" target="_blank" rel="noopener">剧本讨论区</a>
-              </div>
-
-              <div class="hero-stage">
-                <div class="hero-shot-wrap" id="heroShotWrap" data-lb-index="0">
-                  <img id="heroShotImg" src="screenshots/01-title-reel.png" alt="LogoCut 零素材动态片头实景监视器" />
-                  <span class="shot-hint">点击查看大图</span>
-                </div>
-                <div class="hero-tabs">
-                  <div class="hero-tab-group" id="heroTabGroup">
-                    <button class="pill-btn is-active" type="button" data-idx="0">实时监视器</button>
-                    <button class="pill-btn" type="button" data-idx="1">胶片与静音切除</button>
-                    <button class="pill-btn" type="button" data-idx="2">夜制素材抽屉</button>
-                    <button class="pill-btn" type="button" data-idx="3">剪辑模板库</button>
-                  </div>
-                  <span class="hero-cap" id="heroCap">监视器、胶片波形条与剪辑剧本摊在同一张窗口里</span>
-                </div>
-              </div>
-            </section>
-
-            <!-- I. 开篇散文 -->
-            <section class="chapter" id="sec-1">
-              <div class="chapter-head">
-                <span class="chapter-roman">I</span>
-                <h2 class="chapter-title">片头删两秒，后面跟着错半拍</h2>
-              </div>
-              <div class="prose-stack">
-                <p>在传统时间轴上剪一条长口播，最磨人的往往不是挑画面，而是动一刀之后牵出来的连锁错位。刚在片头裁掉两秒停顿，后面已经对齐的字幕、叠上去的空镜和卡好点的音效一起漂了半拍，只好拉着选框一路往回对齐。</p>
-                <p>换成纯脚本剪辑，错位倒是不会发生，人却像闭着眼睛干活——看不见哪一帧该落刀，改一行字幕位置得盲猜像素坐标，再等上一轮转码才知道偏了多少。</p>
-                <p>LogoCut 把附着在镜头上的东西收进一对花括号里，再把监视器、胶片时间条和代码台摊在同一张窗口里。前面怎么裁，挂在镜头上的字幕和音效跟着走；画面上拖一下字、胶片上点一下帧，位置和时间码自己写回剧本。</p>
-              </div>
-              <div class="positioning-plate">
-                <div class="positioning-kicker">项目定位</div>
-                <div class="positioning-text">以时间游标和块内粘附组织的视频剪辑台。</div>
-              </div>
-            </section>
-
-            <!-- II. 主线推进与块内粘附 -->
-            <section class="chapter" id="sec-2">
-              <div class="chapter-head">
-                <span class="chapter-roman">II</span>
-                <h2 class="chapter-title">主线往前走，花括号里的东西跟着镜头走</h2>
-              </div>
-
-              <div class="fig-head">
-                <span class="fig-title">图 1 · 切除气口前后，主线磁吸缩短与块内元素同步跟随</span>
-                <span class="fig-tag">FIG 01 · BRACE BINDING</span>
-              </div>
-              <div class="figure-box">
-                <svg viewBox="0 0 680 244" xmlns="http://www.w3.org/2000/svg">
-                  <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
-                    <!-- 上半：切除前原素材 -->
-                    <rect x="14" y="14" width="652" height="94" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.1"/>
-                    <text x="28" y="34" font-size="11.8" font-weight="680" fill="var(--ink)">切除前 · 原片带停顿气口</text>
-                    <text x="652" y="34" text-anchor="end" font-size="10.5" fill="var(--ink-soft)">CLIP "口播" ALL { OMIT SILENCE ... }</text>
-
-                    <!-- 附着轨（字幕 / 空镜 / 音效） -->
-                    <rect x="44" y="44" width="132" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="110" y="58" text-anchor="middle" font-size="10.5" fill="var(--ink)">SUB 第一句</text>
-                    <rect x="292" y="44" width="184" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="384" y="58" text-anchor="middle" font-size="10.5" fill="var(--ink)">BROLL 空镜 + SUB 第二句</text>
-                    <rect x="488" y="44" width="94" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="535" y="58" text-anchor="middle" font-size="10.5" fill="var(--ink)">SFX 音效</text>
-
-                    <!-- 主线原片含静音段 -->
-                    <rect x="44" y="70" width="150" height="26" rx="3" fill="var(--svg-fill-dark)"/>
-                    <text x="119" y="87" text-anchor="middle" font-size="11" fill="var(--svg-ink-on-dark)">镜头 A · 前半段</text>
-                    <rect x="198" y="70" width="88" height="26" rx="3" fill="var(--svg-bg)" stroke="var(--svg-warm)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <text x="242" y="87" text-anchor="middle" font-size="10.6" font-weight="650" fill="var(--svg-warm)">静音停顿（挖除）</text>
-                    <rect x="290" y="70" width="320" height="26" rx="3" fill="var(--svg-fill-dark)"/>
-                    <text x="450" y="87" text-anchor="middle" font-size="11" fill="var(--svg-ink-on-dark)">镜头 A · 后半段</text>
-
-                    <!-- 向下箭头 -->
-                    <line x1="340" y1="108" x2="340" y2="128" stroke="var(--svg-warm)" stroke-width="1.4"/>
-                    <polygon points="335,125 340,133 345,125" fill="var(--svg-warm)"/>
-                    <text x="354" y="124" font-size="10.8" font-weight="650" fill="var(--svg-warm)">自动波纹前移 · 相对偏移零漂移</text>
-
-                    <!-- 下半：切除后磁吸对齐 -->
-                    <rect x="14" y="136" width="652" height="94" rx="5" fill="var(--svg-card)" stroke="var(--ink)" stroke-width="1.2"/>
-                    <text x="28" y="156" font-size="11.8" font-weight="680" fill="var(--ink)">切除后 · 主线无缝接上，附着层同步前移</text>
-                    <text x="652" y="156" text-anchor="end" font-size="10.5" fill="var(--ink-soft)">DISCARD / KEEP 同样遵循波纹磁吸</text>
-
-                    <rect x="44" y="166" width="132" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="110" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink)">SUB 第一句</text>
-                    <rect x="200" y="166" width="184" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="292" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink)">BROLL 空镜 + SUB 第二句</text>
-                    <rect x="396" y="166" width="94" height="20" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="1"/>
-                    <text x="443" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink)">SFX 音效</text>
-
-                    <rect x="44" y="192" width="150" height="26" rx="3" fill="var(--svg-fill-dark)"/>
-                    <text x="119" y="209" text-anchor="middle" font-size="11" fill="var(--svg-ink-on-dark)">镜头 A · 前半段</text>
-                    <rect x="196" y="192" width="320" height="26" rx="3" fill="var(--svg-fill-dark)"/>
-                    <text x="356" y="209" text-anchor="middle" font-size="11" fill="var(--svg-ink-on-dark)">镜头 A · 后半段（已磁吸接齐）</text>
-                    <!-- 跨段 BGM 自动跟着缩短 -->
-                    <line x1="528" y1="166" x2="528" y2="218" stroke="var(--svg-warm)" stroke-width="1.3" stroke-dasharray="3 2"/>
-                    <text x="538" y="196" font-size="10.6" font-weight="650" fill="var(--ink)">MARK "结尾"</text>
-                    <text x="538" y="212" font-size="10.2" fill="var(--ink-muted)">BGM 随之自动收短</text>
-                  </g>
-                </svg>
-                <div class="fig-caption">主线动词推进游标，花括号里的元素只相对当前镜头定位；跨多段镜头的配乐与调色靠 MARK 区间自动伸缩</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">01</span><h3 class="entry-title">接龙字幕不用算秒数</h3></div>
-                  <p class="entry-body">在一个镜头块里连续写几行 <span class="inline-code">SUB</span> 而不写起止时间，编译器会自动按镜头长度顺次接龙均分；需要卡准某个瞬间再补上 <span class="inline-code">AT</span> 偏移即可。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">02</span><h3 class="entry-title">声画错位一行写完</h3></div>
-                  <p class="entry-body">剪对话最怕画面和声音齐刷刷硬切。在两段镜头之间夹一句 <span class="inline-code">JCUT 0.6s</span> 或 <span class="inline-code">LCUT 0.8s</span>，声音就会自动提前铺进前一段画面，或者尾音顺着流向下一镜。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">03</span><h3 class="entry-title">删废段只认标记名</h3></div>
-                  <p class="entry-body">对着长录屏顺手拍下两个时间标记，末尾写一句 <span class="inline-code">DISCARD "M1" TO "M2"</span> 就把中间整段波纹抽掉；或者写 <span class="inline-code">KEEP</span> 只掐留精华。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">04</span><h3 class="entry-title">常用片头打成函数</h3></div>
-                  <p class="entry-body">章节卡片、统一调色配方和嵌套序列分别用 <span class="inline-code">FUNC</span>、<span class="inline-code">PRESET</span> 和 <span class="inline-code">SEQ</span> 收起来，全片反复调用只需一行，换字体或调暗角改一处就全部同步。</p>
-                </div>
-              </div>
-            </section>
-
-            <!-- III. 实时预览与双出口 -->
-            <section class="chapter" id="sec-3">
-              <div class="chapter-head">
-                <span class="chapter-roman">III</span>
-                <h2 class="chapter-title">写剧本，也能看着画面落刀</h2>
-              </div>
-
-              <div class="fig-head">
-                <span class="fig-title">图 2 · 实时监视器双向回写、后台代理热切与双出口管线</span>
-                <span class="fig-tag">FIG 02 · PREVIEW &amp; EXPORT</span>
-              </div>
-              <div class="figure-box">
-                <svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg">
-                  <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
-                    <!-- 左：素材夹与代理 -->
-                    <rect x="14" y="20" width="144" height="136" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.1"/>
-                    <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="660" fill="var(--ink)">本地素材夹直连</text>
-                    <line x1="28" y1="52" x2="144" y2="52" stroke="var(--line-soft)" stroke-width="1"/>
-                    <text x="86" y="72" text-anchor="middle" font-size="10.8" fill="var(--ink-body)">免后缀短名引用</text>
-                    <text x="86" y="92" text-anchor="middle" font-size="10.8" fill="var(--ink-body)">并行抽帧胶片条</text>
-                    <text x="86" y="112" text-anchor="middle" font-size="10.8" fill="var(--ink-body)">静音气口自动探测</text>
-                    <rect x="24" y="122" width="124" height="24" rx="3" fill="var(--svg-tint)" stroke="var(--svg-warm)" stroke-width="0.9"/>
-                    <text x="86" y="138" text-anchor="middle" font-size="10.2" font-weight="650" fill="var(--svg-warm)">后台 NVENC 代理热切</text>
-
-                    <!-- 中：轻量时间表 IR + 双向回写 -->
-                    <line x1="158" y1="88" x2="188" y2="88" stroke="var(--ink)" stroke-width="1.2"/>
-                    <polygon points="186,84 194,88 186,92" fill="var(--ink)"/>
-
-                    <rect x="196" y="20" width="240" height="136" rx="5" fill="var(--svg-card)" stroke="var(--ink)" stroke-width="1.2"/>
-                    <text x="316" y="42" text-anchor="middle" font-size="12.2" font-weight="680" fill="var(--ink)">毫秒级时间表（Timeline IR）</text>
-                    <rect x="212" y="54" width="208" height="36" rx="4" fill="var(--svg-fill-dark)"/>
-                    <text x="316" y="76" text-anchor="middle" font-size="11.4" font-weight="650" fill="var(--svg-ink-on-dark)">Canvas 2D + Web Audio 监视器</text>
-
-                    <!-- 双向写回说明 -->
-                    <rect x="212" y="102" width="208" height="42" rx="4" fill="var(--svg-bg)" stroke="var(--line)" stroke-width="1"/>
-                    <text x="316" y="119" text-anchor="middle" font-size="10.6" font-weight="650" fill="var(--ink)">所见即所写（双向回写源码）</text>
-                    <text x="316" y="136" text-anchor="middle" font-size="10.2" fill="var(--ink-muted)">画布拖字改 pos · 胶片划帧写 MARK/OMIT</text>
-
-                    <!-- 右：双出口分流 -->
-                    <path d="M436,68 H466 V52 H488" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-                    <polygon points="486,48 494,52 486,56" fill="var(--ink)"/>
-                    <rect x="496" y="20" width="170" height="62" rx="5" fill="var(--svg-card)" stroke="var(--svg-warm)" stroke-width="1.2"/>
-                    <text x="581" y="44" text-anchor="middle" font-size="12" font-weight="660" fill="var(--ink)">直出成片（FFmpeg）</text>
-                    <text x="581" y="64" text-anchor="middle" font-size="10.4" fill="var(--ink-muted)">NVENC 硬编 · ASS 字体 · 闪避</text>
-
-                    <path d="M436,108 H466 V124 H488" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-                    <polygon points="486,120 494,124 486,128" fill="var(--ink)"/>
-                    <rect x="496" y="94" width="170" height="62" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.2"/>
-                    <text x="581" y="118" text-anchor="middle" font-size="12" font-weight="660" fill="var(--ink)">交回 Premiere 精剪</text>
-                    <text x="581" y="138" text-anchor="middle" font-size="10.4" fill="var(--ink-muted)">FCP7 XML · 多轨标记 · SRT/ASS</text>
-                  </g>
-                </svg>
-                <div class="fig-caption">剪辑时绝不反复调用转码；面对 4K 高帧大素材先播原片不卡手，后台转完 720p 代理自动无缝切入</div>
-              </div>
-
-              <p style="font-size:14.4px;color:var(--ink-muted);margin-bottom:6px;">点选下方环节，对照查看从素材导入到成片交接的工作台实景：</p>
-              <div class="workflow-wrap">
-                <div class="wf-steps" id="wfSteps">
-                  <button class="wf-btn is-active" type="button" data-step="0">
-                    <div class="wf-step-num">STEP 01</div>
-                    <div class="wf-step-title">导入整夹素材</div>
-                    <div class="wf-step-desc">一次选中整个素材文件夹，自动归类视频、音频、图片、字幕与 LUT，脚本直接写短文件名。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="1">
-                    <div class="wf-step-num">STEP 02</div>
-                    <div class="wf-step-title">划过胶片定切点</div>
-                    <div class="wf-step-desc">鼠标划过底部胶片缩略条弹出画面浮卡，敲键复制时间码、写入静音切除或定点标记。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="2">
-                    <div class="wf-step-num">STEP 03</div>
-                    <div class="wf-step-title">套用模板与拖字微调</div>
-                    <div class="wf-step-desc">从模板库追加去气口、闪避或分屏配方，在监视器画面上直接拖动字幕摆正构图。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="3">
-                    <div class="wf-step-num">STEP 04</div>
-                    <div class="wf-step-title">AI 探测协作或双出口交付</div>
-                    <div class="wf-step-desc">AI 先跑 probe 拿齐真实时长和气口再推剧本，最后直出成片或导出 Premiere XML。</div>
-                  </button>
-                </div>
-                <div class="wf-panel">
-                  <div class="wf-img-box" id="wfImgBox" data-lb-index="2">
-                    <img id="wfImg" src="screenshots/03-night-media-drawer.png" alt="LogoCut 工作台步骤预览" />
-                  </div>
-                  <div class="wf-io">
-                    <div><strong>当前动作：</strong><span id="wfIn">选中素材夹并打开左侧素材抽屉</span></div>
-                    <div><strong>工作台反馈：</strong><span id="wfOut">自动建好缩略图与元数据索引，可一键插主轨或空镜</span></div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- IV. 剧本与界面实景 -->
-            <section class="chapter" id="sec-4">
-              <div class="chapter-head">
-                <span class="chapter-roman">IV</span>
-                <h2 class="chapter-title">剧本与画面</h2>
-              </div>
-
-              <div class="script-folio">
-                <div class="script-pad"><span class="cm">// 静音自动切除 + 块内粘附接龙字幕</span>
-<span class="kw">MARK</span> "开场"
-<span class="kw">CLIP</span> "studio_reel" ALL {
-  <span class="kw">OMIT SILENCE</span> > 0.45s pad=0.08s
-  <span class="kw">COLOR</span> contrast=1.08 vignette=0.20
-  <span class="kw">LETTERBOX</span> 2.35:1
-  <span class="kw">TEXT</span> "LOGOCUT · II" pos=top-left size=28
-  <span class="kw">SUB</span> "切除中间空白气口，后面字幕紧跟着走"
-  <span class="kw">SUB</span> "鼠标划过胶片条即可预览画面并落标"
-}
-<span class="kw">MARK</span> "收尾"</div>
-                <div class="script-preview">
-                  <img src="screenshots/02-filmstrip-wave.png" alt="胶片缩略条与静音切除实景" data-lb-index="1" />
-                  <div class="script-note">左侧监视器实时叠加 2.35:1 遮幅与衬线字幕；底部主视轨已自动切掉中间静音段并铺出胶片帧，鼠标悬停即见帧预览浮卡。</div>
-                </div>
-              </div>
-
-              <div class="gallery-grid">
-                <figure class="gal-card" data-lb-index="0">
-                  <img src="screenshots/01-title-reel.png" alt="零素材动态片头实景" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">零素材动态片头示范</span><span class="gal-sub">开箱可播 · 接龙字幕</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="2">
-                  <img src="screenshots/03-night-media-drawer.png" alt="夜制皮肤与素材抽屉" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">夜制皮肤与素材抽屉</span><span class="gal-sub">安全框 · 整夹索引</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="3">
-                  <img src="screenshots/04-templates-modal.png" alt="剪辑与特效模板库" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">追加式剪辑模板库</span><span class="gal-sub">五门类实用配方</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="4">
-                  <img src="screenshots/05-ai-bridge.png" alt="AI 剪辑协议弹窗" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">AI 剪辑协议与接口</span><span class="gal-sub">probe → validate → push</span></figcaption>
-                </figure>
-              </div>
-            </section>
-
-            <!-- V. 获取与边界 -->
-            <section class="chapter" id="sec-5">
-              <div class="chapter-head">
-                <span class="chapter-roman">V</span>
-                <h2 class="chapter-title">获取与使用边界</h2>
-              </div>
-
-              <div class="dl-card">
-                <div class="dl-title">Windows 免安装绿色独立版（v2.1.0）</div>
-                <div class="dl-desc">内含桌面剪辑台 <span class="inline-code">LogoCut.exe</span>、AI 命令行工具 <span class="inline-code">LogoCut-CLI.exe</span>、离线衬线字体与 4 套示范工程（含零外部素材即可播放导出的示范剧本），压缩体积约 <span class="inline-code">67.36 MB</span>。</div>
-                <div>
-                  <a class="btn btn-primary" href="https://github.com/systemsssx/logocut/releases/download/v2.1.0/LogoCut_Portable_Win64.zip" target="_blank" rel="noopener">下载 LogoCut_Portable_Win64.zip</a>
-                </div>
-                <div class="hash-bar">
-                  <span class="hash-text">SHA256: DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059</span>
-                  <button class="copy-btn" type="button" data-copy="DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059">复制</button>
-                </div>
-              </div>
-
-              <div class="boundary-box">
-                <ul class="boundary-list">
-                  <li><strong>环境前提：</strong>本机需已安装 <span class="inline-code">FFmpeg / FFprobe</span> 并加入系统 PATH；有 NVIDIA 显卡时自动启用 NVENC 硬编，否则平滑回退软件编码。</li>
-                  <li><strong>纯本地媒体处理：</strong>素材扫描、代理缓存、监视器合帧与导出均在本机完成，不上传任何视频片段。</li>
-                  <li><strong>端口与源码：</strong>默认监听 <span class="inline-code">127.0.0.1:8766</span>，源码启动执行 <span class="inline-code">python launch_logocut.py</span>，AI 探测素材夹执行 <span class="inline-code">python logocut_cli.py probe &lt;目录&gt; --silence</span>。</li>
-                </ul>
-              </div>
-
-              <div class="epigraph">剪辑最难的是决定留哪一帧，不该把力气花在反复把字幕拽回原位上。</div>
-
-              <footer class="doc-footer">
-                <span>LOGOCUT · II · v2.1.0</span>
-                <span>FFmpeg · FastAPI · Pillow · Premiere FCP7 XML · All rights reserved</span>
-              </footer>
-            </section>
-          </main>
+      <div class="monitor-screen" id="monScreen" data-lb-index="1">
+        <div class="monitor-frame">
+          <span class="monitor-corner tl" aria-hidden="true"></span>
+          <span class="monitor-corner tr" aria-hidden="true"></span>
+          <span class="monitor-corner bl" aria-hidden="true"></span>
+          <span class="monitor-corner br" aria-hidden="true"></span>
+          <img id="monImg" src="screenshots/02-filmstrip-wave.png" alt="LogoCut 胶片缩略条与静音切除实时监视器" />
+          <div class="monitor-cap-float" id="monCap">自动切除中间停顿气口，鼠标划过底部胶片条弹出实时看帧浮卡</div>
         </div>
       </div>
+
+      <div class="sprocket-strip" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="filmstrip-row" id="filmstripRow">
+        <button class="film-thumb" type="button" data-idx="0">
+          <img src="screenshots/01-title-reel.png" alt="零素材动态片头" />
+          <div class="film-thumb-meta"><span class="film-thumb-name">01 · 动态片头</span><span class="film-thumb-tc">00:00:02</span></div>
+        </button>
+        <button class="film-thumb is-active" type="button" data-idx="1">
+          <img src="screenshots/02-filmstrip-wave.png" alt="胶片缩略条与静音切除" />
+          <div class="film-thumb-meta"><span class="film-thumb-name">02 · 胶片与气口</span><span class="film-thumb-tc">00:00:14</span></div>
+        </button>
+        <button class="film-thumb" type="button" data-idx="2">
+          <img src="screenshots/03-night-media-drawer.png" alt="夜制素材抽屉" />
+          <div class="film-thumb-meta"><span class="film-thumb-name">03 · 整夹素材库</span><span class="film-thumb-tc">00:00:31</span></div>
+        </button>
+        <button class="film-thumb" type="button" data-idx="3">
+          <img src="screenshots/04-templates-modal.png" alt="剪辑模板库" />
+          <div class="film-thumb-meta"><span class="film-thumb-name">04 · 模板配方库</span><span class="film-thumb-tc">00:00:48</span></div>
+        </button>
+        <button class="film-thumb" type="button" data-idx="4">
+          <img src="screenshots/05-ai-bridge.png" alt="AI 剪辑协议" />
+          <div class="film-thumb-meta"><span class="film-thumb-name">05 · AI 探测推屏</span><span class="film-thumb-tc">00:01:02</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- M1 开篇 -->
+    <div class="reel-divider" id="sec-1">
+      <span class="reel-divider-line"></span>
+      <span class="reel-divider-label">MARK 01 · OPENING REEL</span>
+      <span class="reel-divider-line"></span>
     </div>
-  </div>
+    <section class="reel-section essay-split">
+      <div>
+        <h2 class="essay-aside-title">片头删两秒，<br>后面跟着错半拍</h2>
+        <div class="essay-aside-note">剪辑最费心的本该是挑画面和定节奏，不该把半下午花在反复拉选框把字幕拽回原位上。</div>
+      </div>
+      <div class="prose-stack">
+        <p>在传统时间轴上剪一条长口播，磨人的常常不是挑镜头，而是动完一刀牵出来的连锁错位。刚在片头裁掉两秒停顿，后面已经对齐的字幕、叠上去的空镜和卡好点的音效一起漂了半拍，只好缩小时间轴拉着选框一路往回对齐。</p>
+        <p>换成纯代码脚本剪辑，错位倒是不会发生，人却像闭着眼睛干活——看不见哪一帧该落刀，改一行字幕位置得盲猜像素坐标，再等上一轮转码才知道偏了多少。</p>
+        <p>LogoCut · II 把附着在镜头上的东西收进一对花括号里，再把监视器、胶片波形条和代码台摊在同一张暗室窗口里。前面怎么删气口，挂在镜头上的字幕和音效同步跟着走；画面上拖一下字、胶片上点一下帧，位置和时间码自己写回剧本。</p>
+      </div>
+    </section>
+
+    <!-- M2 互动花括号演示器 -->
+    <div class="reel-divider" id="sec-2">
+      <span class="reel-divider-line"></span>
+      <span class="reel-divider-label">MARK 02 · INTERACTIVE BRACE BINDING</span>
+      <span class="reel-divider-line"></span>
+    </div>
+    <section class="reel-section">
+      <div class="lab-head">
+        <div>
+          <h2 class="sec-title">亲手删掉中间 2.4 秒气口，看块内粘附如何跟随</h2>
+          <p class="sec-sub">点选右侧按钮，对比「花括号粘附波纹」与「传统轨道错位」的真实差别。</p>
+        </div>
+        <div class="lab-controls" id="labControls">
+          <button class="lab-btn" type="button" data-mode="raw">复原原片</button>
+          <button class="lab-btn is-active" type="button" data-mode="bound">LogoCut 粘附切除</button>
+          <button class="lab-btn" type="button" data-mode="legacy">传统多轨错位</button>
+        </div>
+      </div>
+
+      <div class="brace-lab">
+        <div class="lab-script" id="labScript"><span class="lab-line"><span class="cm">// 主线镜头推时间，花括号内相对绑定</span></span><span class="lab-line"><span class="kw">MARK</span> "开场"</span><span class="lab-line"><span class="kw">CLIP</span> "studio_reel" ALL {</span><span class="lab-line is-lit" id="lineOmit">  <span class="kw">OMIT SILENCE</span> &gt; 0.45s pad=0.08s</span><span class="lab-line">  <span class="kw">COLOR</span> contrast=1.08 vignette=0.20</span><span class="lab-line">  <span class="kw">SUB</span> "第一句：保持原位"</span><span class="lab-line is-lit" id="lineFollow">  <span class="kw">BROLL</span> "detail_01" + <span class="kw">SUB</span> "第二句跟随磁吸"</span><span class="lab-line is-lit" id="lineSfx">  <span class="kw">SFX</span> "whoosh" gain=-8dB</span><span class="lab-line">}</span><span class="lab-line is-lit" id="lineMark"><span class="kw">MARK</span> "收尾"  <span class="cm">// BGM 自动收短对齐</span></span></div>
+
+        <div class="lab-timeline">
+          <div class="tl-status-row">
+            <span class="tl-status-text" id="tlStatusText">静音停顿已挖除，花括号内字幕、空镜、音效与尾标同步前移</span>
+            <span class="tl-badge is-ok" id="tlBadge">漂移误差 0.00s</span>
+          </div>
+
+          <div class="tl-tracks">
+            <div class="tl-row">
+              <span class="tl-label">附着层<br>{ 块内 }</span>
+              <div class="tl-lane">
+                <div class="tl-clip is-attached" id="elSub1" style="left:2%;width:22%;">SUB 第一句</div>
+                <div class="tl-clip is-attached" id="elBroll" style="left:28%;width:30%;">BROLL + SUB 第二句</div>
+                <div class="tl-clip is-attached" id="elSfx" style="left:60%;width:15%;">SFX 音效</div>
+              </div>
+            </div>
+
+            <div class="tl-row">
+              <span class="tl-label">主线轨<br>CLIP A</span>
+              <div class="tl-lane">
+                <div class="tl-clip is-main" id="elClip1" style="left:2%;width:24%;">镜头 A · 前半段</div>
+                <div class="tl-clip is-silence" id="elSil" style="left:26%;width:0%;opacity:0;">静音 2.4s</div>
+                <div class="tl-clip is-main" id="elClip2" style="left:26.5%;width:49%;">镜头 A · 后半段（已接齐）</div>
+                <div class="tl-mark-pin" id="elPin" style="left:76%;" title="MARK 收尾"></div>
+              </div>
+            </div>
+
+            <div class="tl-row">
+              <span class="tl-label">跨段配乐<br>BGM</span>
+              <div class="tl-lane">
+                <div class="tl-clip is-bgm" id="elBgm" style="left:2%;width:74%;">BGM 自动跟随 MARK "开场" .. "收尾" 伸缩</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-ruler">
+            <span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span><span>00:20</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="craft-strip">
+        <div class="craft-col">
+          <div class="craft-kicker">SUB CHAINING</div>
+          <h3>接龙字幕不用算秒</h3>
+          <p>同一镜头块里连写多行 <span class="inline-code">SUB</span> 不填起止秒数，编译器按镜头长度顺次接龙均分；需要卡准瞬间再补 <span class="inline-code">AT</span>。</p>
+        </div>
+        <div class="craft-col">
+          <div class="craft-kicker">JCUT · LCUT</div>
+          <h3>声画错位一行写完</h3>
+          <p>两段镜头之间夹一句 <span class="inline-code">JCUT 0.6s</span> 或 <span class="inline-code">LCUT 0.8s</span>，对白先入画或尾音流向下一镜，告别生硬硬切。</p>
+        </div>
+        <div class="craft-col">
+          <div class="craft-kicker">MARK · DISCARD</div>
+          <h3>删废段只认标记名</h3>
+          <p>对着长录屏顺手拍下两枚标记，末尾一句 <span class="inline-code">DISCARD "M1" TO "M2"</span> 波纹抽掉废段，或用 <span class="inline-code">KEEP</span> 只留精华。</p>
+        </div>
+        <div class="craft-col">
+          <div class="craft-kicker">FUNC · PRESET</div>
+          <h3>片头调色打包复用</h3>
+          <p>把常用章节卡片、暗角调色与嵌套序列收进 <span class="inline-code">FUNC</span> 和 <span class="inline-code">PRESET</span>，全片调用一行即可，改一处全部同步。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- M3 管线与双出口 -->
+    <div class="reel-divider" id="sec-3">
+      <span class="reel-divider-line"></span>
+      <span class="reel-divider-label">MARK 03 · MONITOR &amp; DUAL EXPORT</span>
+      <span class="reel-divider-line"></span>
+    </div>
+    <section class="reel-section">
+      <h2 class="sec-title">剪辑时绝不反复转码，落稿双出口交付</h2>
+      <p class="sec-sub">改脚本在 15 毫秒内编译成轻量时间表直推监视器；遇到 4K 高帧大素材先播原片不阻塞，后台静默转完 720p NVENC 代理自动热切。</p>
+
+      <div class="figure-frame">
+        <svg viewBox="0 0 760 178" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
+            <rect x="12" y="18" width="166" height="142" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.1"/>
+            <text x="95" y="42" text-anchor="middle" font-size="12.5" font-weight="660" fill="var(--ink-main)">本地素材夹直连</text>
+            <line x1="28" y1="53" x2="162" y2="53" stroke="var(--rule-soft)" stroke-width="1"/>
+            <text x="95" y="74" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">免后缀短名引用</text>
+            <text x="95" y="95" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">并行抽帧胶片缩略条</text>
+            <text x="95" y="116" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">静音气口自动探测</text>
+            <rect x="24" y="128" width="142" height="22" rx="3" fill="var(--accent-tint)" stroke="var(--accent-warm)" stroke-width="0.9"/>
+            <text x="95" y="143" text-anchor="middle" font-size="10.4" font-weight="650" fill="var(--accent-warm)">后台 NVENC 代理热切</text>
+
+            <line x1="178" y1="89" x2="212" y2="89" stroke="var(--accent)" stroke-width="1.2"/>
+            <polygon points="210,85 218,89 210,93" fill="var(--accent)"/>
+
+            <rect x="220" y="18" width="272" height="142" rx="5" fill="var(--svg-card)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="356" y="42" text-anchor="middle" font-size="12.6" font-weight="680" fill="var(--ink-main)">实时时间表编译器（Timeline IR）</text>
+            <rect x="236" y="56" width="240" height="36" rx="4" fill="var(--svg-fill-dark)"/>
+            <text x="356" y="78" text-anchor="middle" font-size="11.8" font-weight="660" fill="var(--svg-ink-on-dark)">Canvas 2D + Web Audio 监视器</text>
+            <rect x="236" y="104" width="240" height="44" rx="4" fill="var(--bg-slot)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="356" y="122" text-anchor="middle" font-size="11.2" font-weight="650" fill="var(--ink-main)">双向写回源码（所见即所写）</text>
+            <text x="356" y="139" text-anchor="middle" font-size="10.4" fill="var(--ink-muted)">画布拖字改 pos · 胶片划帧写 MARK / OMIT</text>
+
+            <path d="M492,66 H524 V50 H548" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+            <polygon points="546,46 554,50 546,54" fill="var(--accent)"/>
+            <rect x="556" y="18" width="192" height="64" rx="5" fill="var(--svg-card)" stroke="var(--accent-warm)" stroke-width="1.2"/>
+            <text x="652" y="44" text-anchor="middle" font-size="12.4" font-weight="660" fill="var(--ink-main)">直出成片（FFmpeg 9）</text>
+            <text x="652" y="64" text-anchor="middle" font-size="10.8" fill="var(--ink-muted)">NVENC 硬编 · ASS 字体 · 自动闪避</text>
+
+            <path d="M492,112 H524 V128 H548" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+            <polygon points="546,124 554,128 546,132" fill="var(--accent)"/>
+            <rect x="556" y="96" width="192" height="64" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.2"/>
+            <text x="652" y="122" text-anchor="middle" font-size="12.4" font-weight="660" fill="var(--ink-main)">交回 Premiere Pro 精剪</text>
+            <text x="652" y="142" text-anchor="middle" font-size="10.8" fill="var(--ink-muted)">FCP7 XML · 多轨标记 · SRT / ASS</text>
+          </g>
+        </svg>
+        <div class="fig-cap">预览与离线渲染彻底分离：写脚本时零等待看帧，交付时再调用 FFmpeg 硬件编码或无损生成 Premiere 工程</div>
+      </div>
+
+      <div class="split-feature">
+        <div class="split-shot" data-lb-index="2">
+          <img src="screenshots/03-night-media-drawer.png" alt="LogoCut 整夹导入与素材抽屉" loading="lazy" />
+        </div>
+        <div class="split-copy">
+          <h3>整夹直连，不再手敲冗长文件路径</h3>
+          <p>用 <span class="inline-code">FOLDER</span> 绑定本地素材夹后，软件自动归类视频、音频、图片、字幕与 LUT 文件，脚本里直接写不带后缀的短文件名就能调入主轨或空镜。</p>
+          <p>点开左侧素材抽屉，每个片段的分辨率、时长、波形和静音段一目了然，点一下按钮即可插入光标行。</p>
+        </div>
+      </div>
+
+      <div class="split-feature is-flip">
+        <div class="split-copy">
+          <h3>让 AI 先听静音、再写剧本推到桌面</h3>
+          <p>让大模型盲剪视频最容易把时间码编瞎。<span class="inline-code">logocut_cli.py probe --silence</span> 会先替模型量好文件夹里每条素材的真实时长与空白停顿区间，再经 <span class="inline-code">validate</span> 核对零越界后，直接通过本地端口 <span class="inline-code">8766</span> 推到监视器渲染。</p>
+          <p>推送进来的每次改动都自动进入 120 步撤回栈，不满意按一下 <span class="inline-code">Ctrl+Z</span> 立刻退回上一稿。</p>
+        </div>
+        <div class="split-shot" data-lb-index="4">
+          <img src="screenshots/05-ai-bridge.png" alt="LogoCut AI 剪辑协议与接口弹窗" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- M4 暗房印样接触表 -->
+    <div class="reel-divider" id="sec-4">
+      <span class="reel-divider-line"></span>
+      <span class="reel-divider-label">MARK 04 · CONTACT SHEET</span>
+      <span class="reel-divider-line"></span>
+    </div>
+    <section class="reel-section">
+      <h2 class="sec-title">暗房印样：五个真实工作台切片</h2>
+      <div class="contact-sheet">
+        <figure class="cs-card is-wide" data-lb-index="1">
+          <div class="cs-head"><span>FRAME 01A · WAVEFORM &amp; FILMSTRIP</span><span>TC 00:00:14:08</span></div>
+          <img src="screenshots/02-filmstrip-wave.png" alt="胶片缩略条与波形切除" loading="lazy" />
+          <figcaption class="cs-foot">胶片缩略条、音频波形与悬停看帧浮卡</figcaption>
+          <div class="cs-sub">划过底部缩略条弹浮卡看清每一帧，按 T 复制时间码、按 M 落标、按 C 切开</div>
+        </figure>
+        <figure class="cs-card" data-lb-index="0">
+          <div class="cs-head"><span>FRAME 02A · TITLE REEL</span><span>TC 00:00:02:00</span></div>
+          <img src="screenshots/01-title-reel.png" alt="零素材动态片头" loading="lazy" />
+          <figcaption class="cs-foot">零素材开箱示范片头</figcaption>
+          <div class="cs-sub">不依赖外部视频即可直接播放与导出测试</div>
+        </figure>
+        <figure class="cs-card" data-lb-index="3">
+          <div class="cs-head"><span>FRAME 03A · TEMPLATES</span><span>TC 00:00:48:04</span></div>
+          <img src="screenshots/04-templates-modal.png" alt="剪辑模板库" loading="lazy" />
+          <figcaption class="cs-foot">追加式剪辑与特效模板库</figcaption>
+          <div class="cs-sub">覆盖去气口、声画错位、闪避与画中画配方</div>
+        </figure>
+        <figure class="cs-card is-wide" data-lb-index="2">
+          <div class="cs-head"><span>FRAME 04A · NIGHT DRAWER</span><span>TC 00:00:31:15</span></div>
+          <img src="screenshots/03-night-media-drawer.png" alt="夜制皮肤与安全框" loading="lazy" />
+          <figcaption class="cs-foot">夜制暗场皮肤、标题安全框与整夹索引抽屉</figcaption>
+          <div class="cs-sub">长时间剪片不刺眼，监视器支持标题安全框与画面拖动字幕回写</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- M5 场记板母带交付 -->
+    <div class="reel-divider" id="sec-5">
+      <span class="reel-divider-line"></span>
+      <span class="reel-divider-label">MARK 05 · MASTER OUTPUT SLATE</span>
+      <span class="reel-divider-line"></span>
+    </div>
+    <section class="reel-section">
+      <div class="slate-box">
+        <div class="slate-clapper" aria-hidden="true"></div>
+        <div class="slate-grid">
+          <div class="slate-col">
+            <div class="slate-kicker">RELEASE PACKAGE · WINDOWS 10 / 11 X64</div>
+            <h2 class="slate-title">LogoCut · II 免安装绿色独立版</h2>
+            <p style="font-size:14.2px;color:var(--ink-body);">内含桌面端 <span class="inline-code">LogoCut.exe</span>、AI 命令行工具 <span class="inline-code">LogoCut-CLI.exe</span>、离线衬线字体与 4 套示范剧本，解压双击即用。</p>
+            <div class="slate-meta-grid">
+              <div class="slate-cell"><div class="slate-cell-k">VERSION</div><div class="slate-cell-v">v2.1.0</div></div>
+              <div class="slate-cell"><div class="slate-cell-k">ARCHIVE</div><div class="slate-cell-v">67.36 MB</div></div>
+              <div class="slate-cell"><div class="slate-cell-k">LOCAL PORT</div><div class="slate-cell-v">127.0.0.1:8766</div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="https://github.com/systemsssx/logocut/releases/download/v2.1.0/LogoCut_Portable_Win64.zip" target="_blank" rel="noopener">下载 LogoCut_Portable_Win64.zip</a>
+              <a class="btn" href="https://github.com/systemsssx/logocut/discussions" target="_blank" rel="noopener">进入剧本讨论区</a>
+            </div>
+            <div class="hash-bar">
+              <span class="hash-text">SHA256: DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059</span>
+              <button class="copy-btn" type="button" data-copy="DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059">复制</button>
+            </div>
+          </div>
+
+          <div class="slate-col">
+            <div class="slate-kicker">SOURCE &amp; BOUNDARIES</div>
+            <div class="cli-pad">python launch_logocut.py
+python logocut_cli.py probe D:\clips --silence
+python logocut_cli.py render demo.lcut -o out.mp4
+python logocut_cli.py export-xml demo.lcut -o pr.xml</div>
+            <ul class="boundary-list">
+              <li><strong>依赖前提：</strong>本机需将 <span class="inline-code">FFmpeg / FFprobe</span> 加入 PATH；有 NVIDIA 显卡自动走 NVENC，否则平滑回退软件编码。</li>
+              <li><strong>本地隐私：</strong>素材探测、代理转码、监视器合帧与导出全部在本机运行，不上传任何视频片段。</li>
+              <li><strong>并行协作：</strong>默认端口 <span class="inline-code">8766</span>，可与 <span class="inline-code">LogoCAD · I</span>（端口 8765）同时打开互不冲突。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="epigraph-line">剪辑最难的是决定留哪一帧，不该把力气花在反复把字幕拽回原位上。</div>
+
+      <footer class="suite-footer">
+        <span>LOGOCUT · II · v2.1.0 — FFmpeg · FastAPI · Premiere FCP7 XML</span>
+        <div class="suite-footer-links">
+          <span>Logo Suite：</span>
+          <a href="https://systemsssx.github.io/logocad/">I · LogoCAD</a>
+          <span>·</span>
+          <strong style="color:var(--accent);">II · LogoCut</strong>
+          <span>·</span>
+          <a href="https://systemsssx.github.io/logoview/">III · LogoView</a>
+        </div>
+      </footer>
+    </section>
+  </main>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lb-inner">
@@ -708,8 +1037,8 @@
       <div class="lb-bar">
         <span id="lbCaption"></span>
         <div class="lb-btns">
-          <button class="lb-btn" id="lbPrev" type="button">上一张</button>
-          <button class="lb-btn" id="lbNext" type="button">下一张</button>
+          <button class="lb-btn" id="lbPrev" type="button">上一帧</button>
+          <button class="lb-btn" id="lbNext" type="button">下一帧</button>
           <button class="lb-btn" id="lbClose" type="button">关闭</button>
         </div>
       </div>
@@ -718,60 +1047,129 @@
 
   <script>
     const SHOTS = [
-      { src: 'screenshots/01-title-reel.png', title: '零素材动态片头与实时监视器', desc: '监视器、胶片波形条与剪辑剧本摊在同一张窗口里' },
-      { src: 'screenshots/02-filmstrip-wave.png', title: '胶片缩略条、波形与静音气口切除', desc: '自动切掉空白停顿，划过胶片条实时弹出画面浮卡' },
-      { src: 'screenshots/03-night-media-drawer.png', title: '夜制皮肤、构图安全框与素材抽屉', desc: '整夹导入视频音频与字幕，脚本直接用短文件名引用' },
-      { src: 'screenshots/04-templates-modal.png', title: '追加式剪辑与特效模板库', desc: '覆盖去气口、声画错位、BGM 闪避与画中画等实用配方' },
-      { src: 'screenshots/05-ai-bridge.png', title: 'AI 智能体剪辑协议', desc: '先 probe 扫素材再校验推屏，或直接渲染与转交 Premiere' }
+      { src: 'screenshots/01-title-reel.png', tc: 'TC 00:00:02:00', title: '零素材动态片头示范', cap: '无需外部素材即可直接播放与导出的片头剧本实景' },
+      { src: 'screenshots/02-filmstrip-wave.png', tc: 'TC 00:00:14:08', title: '胶片缩略条、波形与静音气口切除', cap: '自动切除中间停顿气口，鼠标划过底部胶片条弹出实时看帧浮卡' },
+      { src: 'screenshots/03-night-media-drawer.png', tc: 'TC 00:00:31:15', title: '夜制暗场皮肤与整夹素材抽屉', cap: 'FOLDER 绑定整夹素材，脚本内直接用免后缀短文件名调用' },
+      { src: 'screenshots/04-templates-modal.png', tc: 'TC 00:00:48:04', title: '追加式剪辑与特效模板库', cap: '五门类剪辑模板，点选即可带注释追加到脚本光标处' },
+      { src: 'screenshots/05-ai-bridge.png', tc: 'TC 00:01:02:20', title: 'AI 智能体剪辑协议与接口', cap: '先 probe 扫素材时长与静音点，再校验推屏或直出成片' }
     ];
 
-    const STEPS = [
-      { idx: 2, inp: '选中素材夹并打开左侧素材抽屉', out: '自动建好缩略图与元数据索引，可一键插主轨或空镜' },
-      { idx: 1, inp: '鼠标划过底部胶片缩略条并敲 T / M / C', out: '实时弹出帧预览浮卡，精确时间码与标记落回代码行' },
-      { idx: 3, inp: '追加剪辑模板并在监视器上直接拖动字幕', out: '松手自动回写 pos 坐标，实时看到遮幅与调色效果' },
-      { idx: 4, inp: '用 AI 探测推屏，或点击顶栏导出', out: '显卡硬编直出 MP4，或生成保留多轨标记的 Premiere XML' }
-    ];
-
+    // 换肤
     const skinBtns = document.querySelectorAll('[data-skin-target]');
     function applySkin(skin) {
       document.documentElement.setAttribute('data-skin', skin);
       skinBtns.forEach(b => b.classList.toggle('is-active', b.dataset.skinTarget === skin));
-      try { localStorage.setItem('logocut_blog_skin', skin); } catch {}
+      try { localStorage.setItem('logocut_reel_skin', skin); } catch {}
     }
     skinBtns.forEach(b => b.addEventListener('click', () => applySkin(b.dataset.skinTarget)));
     try {
-      const saved = localStorage.getItem('logocut_blog_skin');
-      if (saved && ['linen', 'parchment', 'espresso'].includes(saved)) applySkin(saved);
+      const saved = localStorage.getItem('logocut_reel_skin');
+      if (saved && ['espresso', 'darkroom', 'linen'].includes(saved)) applySkin(saved);
     } catch {}
 
-    const heroImg = document.getElementById('heroShotImg');
-    const heroWrap = document.getElementById('heroShotWrap');
-    const heroCap = document.getElementById('heroCap');
-    document.querySelectorAll('#heroTabGroup .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        document.querySelectorAll('#heroTabGroup .pill-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        heroImg.src = SHOTS[idx].src;
-        heroWrap.dataset.lbIndex = String(idx);
-        heroCap.textContent = SHOTS[idx].desc;
-      });
+    // 胶片条划帧 / 点帧切监视器
+    const monImg = document.getElementById('monImg');
+    const monCap = document.getElementById('monCap');
+    const monTc = document.getElementById('monTc');
+    const monScreen = document.getElementById('monScreen');
+    const thumbs = [...document.querySelectorAll('#filmstripRow .film-thumb')];
+    function selectMonitorFrame(idx) {
+      const s = SHOTS[idx];
+      monImg.src = s.src;
+      monImg.alt = s.title;
+      monCap.textContent = s.cap;
+      monTc.textContent = s.tc;
+      monScreen.dataset.lbIndex = String(idx);
+      thumbs.forEach(t => t.classList.toggle('is-active', Number(t.dataset.idx) === idx));
+    }
+    thumbs.forEach(t => {
+      t.addEventListener('mouseenter', () => selectMonitorFrame(Number(t.dataset.idx)));
+      t.addEventListener('click', () => selectMonitorFrame(Number(t.dataset.idx)));
     });
 
-    const wfImg = document.getElementById('wfImg');
-    const wfBox = document.getElementById('wfImgBox');
-    const wfIn = document.getElementById('wfIn');
-    const wfOut = document.getElementById('wfOut');
-    document.querySelectorAll('#wfSteps .wf-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = STEPS[Number(btn.dataset.step)];
-        document.querySelectorAll('#wfSteps .wf-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        wfImg.src = SHOTS[s.idx].src;
-        wfBox.dataset.lbIndex = String(s.idx);
-        wfIn.textContent = s.inp;
-        wfOut.textContent = s.out;
-      });
+    // 活体花括号静音切除演示台
+    const elSub1 = document.getElementById('elSub1');
+    const elBroll = document.getElementById('elBroll');
+    const elSfx = document.getElementById('elSfx');
+    const elSil = document.getElementById('elSil');
+    const elClip2 = document.getElementById('elClip2');
+    const elPin = document.getElementById('elPin');
+    const elBgm = document.getElementById('elBgm');
+    const tlStatus = document.getElementById('tlStatusText');
+    const tlBadge = document.getElementById('tlBadge');
+    const lineOmit = document.getElementById('lineOmit');
+    const lineFollow = document.getElementById('lineFollow');
+    const lineSfx = document.getElementById('lineSfx');
+    const lineMark = document.getElementById('lineMark');
+
+    function setLabMode(mode) {
+      document.querySelectorAll('#labControls .lab-btn').forEach(b => b.classList.toggle('is-active', b.dataset.mode === mode));
+      [elBroll, elSfx].forEach(el => el.classList.remove('is-drifted'));
+      elBroll.classList.add('is-attached');
+      elSfx.classList.add('is-attached');
+      tlBadge.classList.remove('is-ok', 'is-err');
+
+      if (mode === 'raw') {
+        elSil.style.left = '26.5%'; elSil.style.width = '14%'; elSil.style.opacity = '1';
+        elClip2.style.left = '41%'; elClip2.textContent = '镜头 A · 后半段';
+        elBroll.style.left = '42.5%'; elSfx.style.left = '74.5%';
+        elPin.style.left = '90.5%'; elBgm.style.width = '88.5%';
+        elBgm.textContent = 'BGM 铺满原始长度（含中间 2.4s 停顿）';
+        tlStatus.textContent = '原始口播素材：中间存在 2.4 秒空白停顿气口';
+        tlBadge.textContent = '未剪辑原片';
+        [lineOmit, lineFollow, lineSfx, lineMark].forEach(l => l.classList.remove('is-lit'));
+      } else if (mode === 'bound') {
+        elSil.style.left = '26%'; elSil.style.width = '0%'; elSil.style.opacity = '0';
+        elClip2.style.left = '26.5%'; elClip2.textContent = '镜头 A · 后半段（已接齐）';
+        elBroll.style.left = '28%'; elSfx.style.left = '60%';
+        elPin.style.left = '76%'; elBgm.style.width = '74%';
+        elBgm.textContent = 'BGM 自动跟随 MARK "开场" .. "收尾" 伸缩';
+        tlStatus.textContent = '静音停顿已挖除，花括号内字幕、空镜、音效与尾标同步前移';
+        tlBadge.textContent = '漂移误差 0.00s';
+        tlBadge.classList.add('is-ok');
+        [lineOmit, lineFollow, lineSfx, lineMark].forEach(l => l.classList.add('is-lit'));
+      } else {
+        elSil.style.left = '26%'; elSil.style.width = '0%'; elSil.style.opacity = '0';
+        elClip2.style.left = '26.5%'; elClip2.textContent = '镜头 A · 后半段（主轨前移）';
+        elBroll.style.left = '42.5%'; elSfx.style.left = '74.5%';
+        elBroll.classList.remove('is-attached'); elBroll.classList.add('is-drifted');
+        elSfx.classList.remove('is-attached'); elSfx.classList.add('is-drifted');
+        elPin.style.left = '90.5%'; elBgm.style.width = '88.5%';
+        elBgm.textContent = 'BGM 悬空拖出画面外 2.4s';
+        tlStatus.textContent = '传统多轨：主轨剪短后，未锁定的字幕、空镜、音效与配乐原地漂移';
+        tlBadge.textContent = '整体错位 +2.40s';
+        tlBadge.classList.add('is-err');
+        [lineOmit, lineFollow, lineSfx, lineMark].forEach(l => l.classList.remove('is-lit'));
+      }
+    }
+    document.querySelectorAll('#labControls .lab-btn').forEach(b => {
+      b.addEventListener('click', () => setLabMode(b.dataset.mode));
     });
 
+    // 实时 SMPTE 时间码随滚动走带
+    const tcReadout = document.getElementById('tcReadout');
+    const playheadFill = document.getElementById('playheadFill');
+    const markLinks = [...document.querySelectorAll('#tcMarkers .tc-mark')];
+    const markTargets = markLinks.map(a => document.querySelector(a.getAttribute('href')));
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function updateTimecode() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      playheadFill.style.width = (ratio * 100).toFixed(2) + '%';
+      const totalFrames = Math.round(ratio * (84 * 30 + 18));
+      const f = totalFrames % 30;
+      const totalSec = Math.floor(totalFrames / 30);
+      const s = totalSec % 60;
+      const m = Math.floor(totalSec / 60);
+      tcReadout.textContent = `00:${pad2(m)}:${pad2(s)}:${pad2(f)}`;
+      let active = 0;
+      markTargets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 130) active = i; });
+      markLinks.forEach((a, i) => a.classList.toggle('is-active', i === active));
+    }
+    window.addEventListener('scroll', updateTimecode, { passive: true });
+    updateTimecode();
+
+    // 灯箱
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCap = document.getElementById('lbCaption');
@@ -780,7 +1178,7 @@
       curLb = (idx + SHOTS.length) % SHOTS.length;
       lbImg.src = SHOTS[curLb].src;
       lbImg.alt = SHOTS[curLb].title;
-      lbCap.textContent = `${curLb + 1} / ${SHOTS.length} · ${SHOTS[curLb].title}`;
+      lbCap.textContent = `${SHOTS[curLb].tc} · ${SHOTS[curLb].title}`;
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
     }
@@ -809,14 +1207,6 @@
         } catch {}
       });
     });
-
-    const tocLinks = [...document.querySelectorAll('.toc-link')];
-    const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href')));
-    window.addEventListener('scroll', () => {
-      let active = 0;
-      sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= 120) active = i; });
-      tocLinks.forEach((a, i) => a.classList.toggle('is-active', i === active));
-    }, { passive: true });
   </script>
 </body>
 </html>

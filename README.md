@@ -1,53 +1,68 @@
-> **项目介绍页（HTML Blog）：[https://systemsssx.github.io/logocut/](https://systemsssx.github.io/logocut/)**
->
-> **[简体中文](README.md) | [English](README_EN.md) | [下载绿色版](https://github.com/systemsssx/logocut/releases/tag/v2.1.0) | [AI 剪辑协议](AI_EDITING_GUIDE.md) | [更新日志](CHANGELOG.md)**
+<p>
+  <strong>Logo Suite</strong> &nbsp;·&nbsp;
+  <a href="https://github.com/systemsssx/logocad">I · LogoCAD</a>（空间游标建模） &nbsp;/&nbsp;
+  <strong>II · LogoCut</strong>（时间游标剪辑） &nbsp;/&nbsp;
+  <a href="https://github.com/systemsssx/logoview">III · LogoView</a>（本地三维观物）
+</p>
 
 # LogoCut · II
 
-以时间游标和块内粘附组织的本地程序式视频剪辑台，改剧本时实时看画面，落稿可直出成片或交回 Premiere 精剪。
+> 暗室剪辑展示站：**[https://systemsssx.github.io/logocut/](https://systemsssx.github.io/logocut/)** · [English](README_EN.md) · [下载 v2.1.0](https://github.com/systemsssx/logocut/releases/tag/v2.1.0) · [AI 剪辑协议](AI_EDITING_GUIDE.md) · [讨论区](https://github.com/systemsssx/logocut/discussions)
 
-[![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-1C1916)](https://github.com/systemsssx/logocut/releases)
-[![release](https://img.shields.io/badge/release-v2.1.0-8C4E27)](https://github.com/systemsssx/logocut/releases/tag/v2.1.0)
-[![blog](https://img.shields.io/badge/docs-HTML%20Blog-786E62)](https://systemsssx.github.io/logocut/)
-[![GitHub stars](https://img.shields.io/github/stars/systemsssx/logocut?style=flat&color=8C4E27)](https://github.com/systemsssx/logocut/stargazers)
+以时间游标与花括号块内粘附组织的本地程序式视频剪辑台：写剧本时实时看画面，落稿直出成片或转交 Premiere 精剪。
 
----
-
-## 核心要素
-
-- **主线推进，块内粘附**：`CLIP / HOLD / GAP` 推动时间游标前进，花括号 `{ ... }` 内的字幕、空镜、音效、静音切除（`OMIT SILENCE`）与音量包络全部绑定在该镜头上；前面删减气口或丢弃标记段时，后方附着元素同步跟随不漂移。
-- **预览与渲染解耦**：改完代码立刻编译为轻量时间表，在左侧 Canvas 2D 与 Web Audio 监视器里实时合帧；鼠标在画面上拖动字幕直接把坐标写回对应代码行，划过底部胶片缩略条弹浮卡看帧并一键落标或复制时间码。
-- **整夹导入与大素材代理热切**：通过 `FOLDER` 直接绑定整夹素材，脚本内免写路径后缀或直接循环遍历；面对高码率 4K 长素材先直接播原片不阻塞，后台静默转完 720p 代理后自动无缝切换。
-- **双出口交付与 AI 剪辑闭环**：支持 FFmpeg（RTX NVENC 硬件加速与 `libass` 字幕）直出 `.mp4 / .mov / .wav`，也可导出保留多轨、标记与关键帧的 Premiere Pro FCP7 `.xml` 与 `.srt / .ass`；附带 `probe --silence`、校验与实时推屏接口供 AI 调用。
+![LogoCut · II 胶片缩略条、波形与静音切除实景](docs/screenshots/02-filmstrip-wave.png)
 
 ---
 
-## 界面实景
+### 为什么把字幕和空镜装进一对花括号里
 
-| 零素材动态片头与字幕实景 | 胶片缩略条、波形与气口切除 |
+| 场景 | 传统多轨时间轴 | LogoCut · II 块内粘附 |
+| :--- | :--- | :--- |
+| **口播片头裁掉 2 秒气口** | 后方未锁定的字幕、空镜、音效漂移，需要逐轨拉回对齐 | 放在镜头 `{ ... }` 内的所有附着元素随主线波纹同步前移，零偏移 |
+| **大段录屏删废段** | 手动多轨切刀并清理空隙 | 落两个标记，一句 `DISCARD "M1" TO "M2"` 波纹抽除 |
+| **改字幕位置与查帧** | 纯脚本要盲猜像素坐标并反复转码 | 监视器画面上直接拖字回写 `pos`；划过底部胶片条弹浮卡看帧 |
+
+```text
+MARK "开场"
+CLIP "studio_reel" ALL {
+  OMIT SILENCE > 0.45s pad=0.08s     // 自动挖除空白气口，下方元素紧跟磁吸
+  LETTERBOX 2.35:1
+  SUB "切除中间空白气口，后面字幕紧跟着走"
+  SUB "鼠标划过胶片条即可预览画面并落标"
+}
+MARK "收尾"                           // 跨段 BGM 随起止标记自动伸缩
+```
+
+---
+
+### 实时预览与双出口交付
+
+- **15ms 轻编译监视器**：改完剧本直出 JSON Timeline IR 在左侧 Canvas 2D + Web Audio 监视器实时合帧；遇到高码率 4K 长素材先直接播原片，后台静默转完 720p NVENC 代理自动无缝切入。
+- **双出口按需落地**：
+
+| 交付出口 | 适用场景 | 核心能力 |
+| :--- | :--- | :--- |
+| **FFmpeg 9 直出成片** | 独立完片发布（`.mp4 / .mov / .wav`） | NVIDIA NVENC 硬件编码（自动回退软编）、`libass` 衬线字体内嵌、`sidechaincompress` 音频闪避、`xfade` 转场与 3D LUT |
+| **Premiere Pro 交接** | 进非线性软件精剪调色（`.xml / .srt / .ass`） | 生成标准 FCP7 `xmeml v4`，完整保留多轨片段、入出点、标记与关键帧 |
+
+| 夜制皮肤与整夹素材抽屉 | 追加式剪辑与特效模板库 |
 | :---: | :---: |
-| ![动态片头](docs/screenshots/01-title-reel.png) | ![胶片波形](docs/screenshots/02-filmstrip-wave.png) |
-| **夜制皮肤与素材抽屉** | **追加式剪辑与特效模板库** |
-| ![夜制素材库](docs/screenshots/03-night-media-drawer.png) | ![模板库](docs/screenshots/04-templates-modal.png) |
+| ![夜制素材抽屉](docs/screenshots/03-night-media-drawer.png) | ![剪辑模板库](docs/screenshots/04-templates-modal.png) |
 
 ---
 
-## 获取与运行
+### 下载与运行（Windows 10 / 11 x64）
 
-### 免安装绿色版（Windows 10 / 11 x64）
+前往 **[Releases v2.1.0](https://github.com/systemsssx/logocut/releases/tag/v2.1.0)** 下载绿色独立版 `LogoCut_Portable_Win64.zip`（`67.36 MB`），解压后双击 `LogoCut.exe` 启动（同目录附带 `LogoCut-CLI.exe`；需本机已将 `FFmpeg / FFprobe` 加入系统 `PATH`）。
 
-前往 [Releases v2.1.0](https://github.com/systemsssx/logocut/releases/tag/v2.1.0) 下载 `LogoCut_Portable_Win64.zip`（`67.36 MB`），解压后双击 `LogoCut.exe` 启动（同目录附带 `LogoCut-CLI.exe`）。
+- **SHA256**：`DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059`
 
-- SHA256：`DF373D29F42064796CBAB7F3E007B780E8D1D34FA654A97B3EA9E329ADC83059`
-
-> 注：视频探测、抽帧与成片导出依赖本机 `FFmpeg / FFprobe`（加入系统 `PATH` 即可，支持 NVIDIA NVENC 硬件编码并自动回退软件编码）。
-
-### 从源码运行与 AI 命令行
+#### 源码与 AI 探测剪辑闭环
 
 ```powershell
-python launch_logocut.py                 # 独立桌面窗口（默认端口 8766）
-python launch_logocut.py --browser       # 系统浏览器模式
-python logocut_cli.py probe D:\clips --silence
+python launch_logocut.py                                    # 桌面剪辑台（127.0.0.1:8766）
+python logocut_cli.py probe D:\clips --silence              # 先探测整夹时长、帧率与静音停顿
 python logocut_cli.py validate presets\01_zero_media_title_reel.lcut
 python logocut_cli.py render presets\01_zero_media_title_reel.lcut -o out.mp4
 python logocut_cli.py export-xml presets\01_zero_media_title_reel.lcut -o out.xml
@@ -55,7 +70,4 @@ python logocut_cli.py export-xml presets\01_zero_media_title_reel.lcut -o out.xm
 
 ---
 
-## 边界与致谢
-
-- 所有素材扫描、代理缓存、实时预览与最终渲染均在本地完成，不上传任何媒体文件。
-- 基于 [FFmpeg](https://ffmpeg.org/)、[FastAPI](https://fastapi.tiangolo.com/)、[Pillow](https://python-pillow.org/) 与 [pywebview](https://pywebview.flowrl.com/) 构建。All rights reserved.
+<sub>所有素材探测、代理转码、监视器合成与成片导出均在本机离线完成，不上传任何媒体文件。更新记录见 [CHANGELOG.md](CHANGELOG.md)。</sub>
