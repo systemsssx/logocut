@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-skin="espresso">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LogoCut · II — 以时间游标与块内粘附组织的视频剪辑台</title>
   <meta name="description" content="Logo Suite 二号器物：主线镜头推着时间走、花括号内的字幕空镜和静音切除粘在镜头上的本地视频剪辑台，支持实时监视器拖字回写、胶片看帧与 FFmpeg / Premiere XML 双出口。" />
   <meta property="og:title" content="LogoCut · II — 以时间游标与块内粘附组织的视频剪辑台" />
@@ -648,6 +648,13 @@
       font-family: var(--font-body); font-size: 13px;
     }
 
+    .tl-scroll, .svg-scroll { width: 100%; min-width: 0; }
+    .lab-script, .lab-timeline, .slate-col, .slate-cell, .hash-bar, .figure-frame, .split-shot, .split-copy { min-width: 0; }
+    .hash-text { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tl-canvas { width: 100%; }
+    .swipe-hint { display: none; font-size: 11.5px; color: var(--ink-faint); text-align: center; margin-top: 6px; }
+    .m-short { display: inline; }
+
     @media (max-width: 980px) {
       .tc-markers { display: none; }
       .screening-head, .essay-split, .brace-lab, .split-feature, .split-feature.is-flip, .slate-grid { grid-template-columns: 1fr; }
@@ -658,16 +665,94 @@
       .cs-card.is-wide { grid-column: span 1; }
       .filmstrip-row { grid-template-columns: repeat(3, 1fr); }
     }
+
+    @media (max-width: 720px) {
+      .tc-bar {
+        height: calc(46px + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) calc(12px + env(safe-area-inset-right, 0px)) 0 calc(12px + env(safe-area-inset-left, 0px));
+        gap: 6px;
+      }
+      .playhead-rail { top: calc(46px + env(safe-area-inset-top, 0px)); }
+      .m-full { display: none; }
+      .suite-pill { padding: 4px 7px; font-size: 11px; letter-spacing: 0.08em; }
+      .tc-center { flex: 0 0 auto; gap: 0; }
+      .tc-readout { font-size: 11.5px; padding: 2px 7px; letter-spacing: 0.04em; }
+      .tb-link:not(.is-primary) { display: none; }
+      .skin-btn { padding: 3px 6px; font-size: 11.2px; }
+      .tb-link.is-primary { padding: 4px 9px; font-size: 12px; }
+
+      .reel-wrap { padding: 24px 14px 48px; }
+      .screening-head { gap: 16px; padding-bottom: 18px; margin-bottom: 18px; }
+      .hero-eyebrow { font-size: 10.2px; letter-spacing: 0.16em; }
+      .hero-title { font-size: clamp(28px, 8.2vw, 38px); white-space: nowrap; }
+      .hero-roman-tag { display: block; margin: 6px 0 0; font-size: 11.5px; letter-spacing: 0.2em; }
+      .hero-lead { font-size: 14.6px; line-height: 1.78; margin-top: 10px; }
+      .hero-actions { justify-content: flex-start; width: 100%; }
+      .hero-actions .btn-primary { width: 100%; justify-content: center; padding: 10px 14px; }
+      .hero-actions .btn:not(.btn-primary) { width: 100%; justify-content: center; }
+
+      .monitor-hud { padding: 7px 12px; font-size: 11.4px; }
+      .monitor-hud > span:last-child { display: none; }
+      #monMeta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 195px; }
+      .monitor-screen { padding: 10px 10px 10px; }
+      .monitor-corner.bl, .monitor-corner.br { display: none; }
+      .monitor-cap-float {
+        position: static; margin-top: 8px;
+        background: var(--bg-panel); color: var(--ink-body);
+        border: 1px solid var(--rule-soft); border-radius: 4px;
+        padding: 7px 10px; font-size: 12.2px; line-height: 1.55;
+      }
+      .sprocket-strip { overflow: hidden; }
+      .filmstrip-row {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch; gap: 10px; padding: 10px 12px;
+        scrollbar-width: none;
+      }
+      .filmstrip-row::-webkit-scrollbar { display: none; }
+      .film-thumb { flex: 0 0 148px; scroll-snap-align: start; }
+
+      .reel-divider { margin: 36px 0 22px; }
+      .essay-split { gap: 18px; }
+      .essay-aside-title { font-size: 22px; }
+      .prose-stack p { font-size: 14.8px; line-height: 1.86; }
+
+      .sec-title { font-size: 20px; line-height: 1.32; }
+      .lab-controls { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 6px; }
+      .lab-btn { padding: 8px 6px; font-size: 12px; text-align: center; }
+      .brace-lab { padding: 12px; gap: 12px; }
+      .lab-script { font-size: 12px; padding: 11px 12px; overflow-x: auto; }
+      .lab-timeline { padding: 12px; gap: 10px; }
+      .tl-status-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .tl-status-text { font-size: 13px; }
+      .tl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .tl-canvas { min-width: 470px; }
+      .swipe-hint { display: block; }
+
+      .craft-strip { grid-template-columns: 1fr; }
+      .svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .figure-frame svg { min-width: 580px; }
+      .split-feature { gap: 16px; margin-bottom: 24px; }
+      .split-feature.is-flip .split-shot { order: -1; }
+
+      .slate-col { padding: 18px 14px; }
+      .slate-meta-grid { grid-template-columns: repeat(3, 1fr); }
+      .slate-cell-v { font-size: 12.2px; }
+      .slate-col .btn { width: 100%; justify-content: center; }
+      .cli-pad { font-size: 11.8px; overflow-x: auto; white-space: pre; }
+      .suite-footer { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }
+      .lightbox { padding: 12px; }
+      .lb-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
   </style>
 </head>
 <body>
   <header class="tc-bar">
     <nav class="suite-nav" aria-label="Logo Suite 系列导航">
-      <a class="suite-pill" href="https://systemsssx.github.io/logocad/">I · LOGOCAD</a>
+      <a class="suite-pill" href="https://systemsssx.github.io/logocad/"><span class="m-short">I</span><span class="m-full"> · LOGOCAD</span></a>
       <span class="suite-sep">/</span>
-      <a class="suite-pill is-here" href="#top">II · LOGOCUT</a>
+      <a class="suite-pill is-here" href="#top"><span class="m-short">II</span><span class="m-full"> · LOGOCUT</span></a>
       <span class="suite-sep">/</span>
-      <a class="suite-pill" href="https://systemsssx.github.io/logoview/">III · LOGOVIEW</a>
+      <a class="suite-pill" href="https://systemsssx.github.io/logoview/"><span class="m-short">III</span><span class="m-full"> · LOGOVIEW</span></a>
     </nav>
 
     <div class="tc-center">
@@ -805,6 +890,8 @@
             <span class="tl-badge is-ok" id="tlBadge">漂移误差 0.00s</span>
           </div>
 
+          <div class="tl-scroll">
+          <div class="tl-canvas">
           <div class="tl-tracks">
             <div class="tl-row">
               <span class="tl-label">附着层<br>{ 块内 }</span>
@@ -836,6 +923,9 @@
           <div class="tl-ruler">
             <span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span><span>00:20</span>
           </div>
+          </div>
+          </div>
+          <div class="swipe-hint">← 左右滑动查看完整多轨时间轴 →</div>
         </div>
       </div>
 
@@ -874,6 +964,7 @@
       <p class="sec-sub">改脚本在 15 毫秒内编译成轻量时间表直推监视器；遇到 4K 高帧大素材先播原片不阻塞，后台静默转完 720p NVENC 代理自动热切。</p>
 
       <div class="figure-frame">
+        <div class="svg-scroll">
         <svg viewBox="0 0 760 178" xmlns="http://www.w3.org/2000/svg">
           <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
             <rect x="12" y="18" width="166" height="142" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.1"/>
@@ -909,6 +1000,8 @@
             <text x="652" y="142" text-anchor="middle" font-size="10.8" fill="var(--ink-muted)">FCP7 XML · 多轨标记 · SRT / ASS</text>
           </g>
         </svg>
+        </div>
+        <div class="swipe-hint">← 左右滑动查看完整双出口管线图 →</div>
         <div class="fig-cap">预览与离线渲染彻底分离：写脚本时零等待看帧，交付时再调用 FFmpeg 硬件编码或无损生成 Premiere 工程</div>
       </div>
 
